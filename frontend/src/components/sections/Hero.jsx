@@ -20,7 +20,7 @@ import RegistrationFormModal from "./RegistrationFormModal.jsx";
 */
 
 const VIDEO_URL =
-  "https://player.mediadelivery.net/play/695187/5c8077e8-19a2-49b0-bde5-972b3c5c005d";
+  "https://player.mediadelivery.net/play/773543/5c8077e8-19a2-49b0-bde5-972b3c5c005d";
 
 /*
 ===============================================================
