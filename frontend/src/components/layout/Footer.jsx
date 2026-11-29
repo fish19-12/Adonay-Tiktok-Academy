@@ -11,14 +11,14 @@ export default function Footer() {
           flex-col
           items-center
           justify-between
-          gap-3
-          px-5
-          py-4
+          gap-2
+          px-4
+          py-2
           text-center
           sm:flex-row
-          sm:gap-4
+          sm:gap-3
           sm:px-8
-          sm:py-5
+          sm:py-2.5
           sm:text-left
         "
       >
@@ -28,10 +28,10 @@ export default function Footer() {
 
         <p
           className="
-            text-[11px]
-            leading-5
+            text-[10px]
+            leading-4
             text-black/40
-            sm:text-xs
+            sm:text-[11px]
           "
         >
           © {currentYear}{" "}
