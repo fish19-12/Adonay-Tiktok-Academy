@@ -67,7 +67,7 @@ const businessInquirySchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["new", "contacted", "closed"],
+      enum: ["new", "contacted", "declined", "closed"],
       default: "new",
       index: true,
     },

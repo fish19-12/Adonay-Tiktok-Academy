@@ -2,7 +2,10 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 
 const BusinessInquiry = require("../models/BusinessInquiry");
-const { createBusinessInquiry } = require("./businessInquiryController");
+const {
+  createBusinessInquiry,
+  getBusinessInquiries,
+} = require("./businessInquiryController");
 
 const validRegistration = {
   name: "Test User",
@@ -68,4 +71,30 @@ test("stores the registration fields and confirmed consent", async (t) => {
   assert.equal(savedRegistration.monthlyIncome, validRegistration.monthlyIncome);
   assert.equal(savedRegistration.consent, true);
   assert.equal(savedRegistration.goals, "Grow my business using TikTok.");
+});
+
+test("lists only homepage registration submissions with contact consent", async (t) => {
+  const originalFind = BusinessInquiry.find;
+  const inquiries = [{ _id: "registration-id", consent: true }];
+  let queryFilter;
+
+  BusinessInquiry.find = (filter) => {
+    queryFilter = filter;
+    return {
+      sort() {
+        return this;
+      },
+      lean: async () => inquiries,
+    };
+  };
+  t.after(() => {
+    BusinessInquiry.find = originalFind;
+  });
+
+  const response = createResponse();
+  await getBusinessInquiries({}, response);
+
+  assert.deepEqual(queryFilter, { consent: true });
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.body.inquiries, inquiries);
 });

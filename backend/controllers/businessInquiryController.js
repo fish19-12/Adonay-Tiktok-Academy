@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const BusinessInquiry = require("../models/BusinessInquiry");
 
 const allowedBusinessTypes = new Set([
@@ -166,4 +167,107 @@ const createBusinessInquiry = async (req, res) => {
   }
 };
 
-module.exports = { createBusinessInquiry };
+const getBusinessInquiries = async (req, res) => {
+  try {
+    const inquiries = await BusinessInquiry.find({ consent: true })
+      .sort({ createdAt: -1 })
+      .lean();
+    return res.status(200).json({
+      success: true,
+      count: inquiries.length,
+      inquiries,
+    });
+  } catch (error) {
+    console.error("GET BUSINESS INQUIRIES ERROR:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to load business registrations.",
+    });
+  }
+};
+
+const updateBusinessInquiryStatus = async (req, res) => {
+  const allowedStatuses = new Set(["new", "contacted", "declined"]);
+  const status = String(req.body.status || "");
+
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid registration ID.",
+    });
+  }
+
+  if (!allowedStatuses.has(status)) {
+    return res.status(400).json({
+      success: false,
+      message: "Choose a valid registration status.",
+    });
+  }
+
+  try {
+    const inquiry = await BusinessInquiry.findOneAndUpdate(
+      { _id: req.params.id, consent: true },
+      { status },
+      { new: true, runValidators: true },
+    ).lean();
+
+    if (!inquiry) {
+      return res.status(404).json({
+        success: false,
+        message: "Registration not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      inquiry,
+      message: "Registration status updated.",
+    });
+  } catch (error) {
+    console.error("UPDATE BUSINESS INQUIRY STATUS ERROR:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update registration status.",
+    });
+  }
+};
+
+const deleteBusinessInquiry = async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid registration ID.",
+    });
+  }
+
+  try {
+    const inquiry = await BusinessInquiry.findOneAndDelete({
+      _id: req.params.id,
+      consent: true,
+    });
+    if (!inquiry) {
+      return res.status(404).json({
+        success: false,
+        message: "Registration not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Registration deleted successfully.",
+    });
+  } catch (error) {
+    console.error("DELETE BUSINESS INQUIRY ERROR:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete registration.",
+    });
+  }
+};
+
+module.exports = {
+  createBusinessInquiry,
+  getBusinessInquiries,
+  updateBusinessInquiryStatus,
+  deleteBusinessInquiry,
+};
