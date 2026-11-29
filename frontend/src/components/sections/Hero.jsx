@@ -20,7 +20,7 @@ import RegistrationFormModal from "./RegistrationFormModal.jsx";
 */
 
 const VIDEO_URL =
-  "https://player.mediadelivery.net/play/773543/5c8077e8-19a2-49b0-bde5-972b3c5c005d";
+  "https://iframe.mediadelivery.net/embed/695187/5c8077e8-19a2-49b0-bde5-972b3c5c005d";
 
 /*
 ===============================================================
@@ -86,7 +86,7 @@ export default function Hero() {
         lang="am"
         className="
           relative
-          min-h-screen
+          min-h-0
           overflow-hidden
           bg-gradient-to-br
           from-slate-50
@@ -138,13 +138,12 @@ export default function Hero() {
             flex-col
             items-center
             px-5
-            pb-12
-            pt-24
+            pb-8
+            pt-28
             text-center
             sm:px-8
-            sm:pb-16
-            sm:pt-28
-            md:pt-28
+            sm:pb-12
+            sm:pt-32
           "
         >
           {/* =================================================
@@ -278,7 +277,7 @@ export default function Hero() {
                 "
               >
                 <iframe
-                  src={VIDEO_URL}
+                  src={`${VIDEO_URL}?autoplay=false&loop=false&muted=false&preload=true&responsive=true`}
                   title="የአዶናይ ቲክቶክ አካዳሚ ቪዲዮ"
                   className="
                     absolute
@@ -293,7 +292,7 @@ export default function Hero() {
                     fullscreen;
                     picture-in-picture
                   "
-                  loading="lazy"
+                  loading="eager"
                 />
 
                 {/* VIDEO BUTTON */}
@@ -489,7 +488,7 @@ export default function Hero() {
           >
             <div className="relative aspect-video">
               <iframe
-                src={`${VIDEO_URL}?autoplay=true`}
+                src={`${VIDEO_URL}?autoplay=true&loop=false&muted=false&responsive=true`}
                 title="የአዶናይ ቲክቶክ አካዳሚ ቪዲዮ"
                 className="
                   absolute
