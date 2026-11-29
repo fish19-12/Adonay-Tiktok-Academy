@@ -14,11 +14,23 @@ const createBusinessInquiry = async (req, res) => {
   const phone = String(req.body.phone || "").trim();
   const email = String(req.body.email || "").trim().toLowerCase();
   const businessType = String(req.body.businessType || "").trim();
+  const businessName = String(req.body.businessName || "").trim();
   const tiktokUsername = String(req.body.tiktokUsername || "")
     .trim()
     .replace(/^@/, "");
   const tiktokProfileLink = String(req.body.tiktokProfileLink || "").trim();
-  const goals = String(req.body.goals || "").trim();
+  const submittedGoals = String(req.body.goals || "").trim();
+  const goals = submittedGoals
+    .split("\n\n--- የምዝገባ ተጨማሪ መረጃ ---\n", 1)[0]
+    .trim();
+  const hasRegistrationFields =
+    Object.prototype.hasOwnProperty.call(req.body, "businessName") ||
+    Object.prototype.hasOwnProperty.call(req.body, "monthlyIncome") ||
+    Object.prototype.hasOwnProperty.call(req.body, "consent");
+  const monthlyIncome =
+    req.body.monthlyIncome === "" || req.body.monthlyIncome == null
+      ? NaN
+      : Number(req.body.monthlyIncome);
 
   if (!name || name.length > 120) {
     return res.status(400).json({
@@ -41,17 +53,57 @@ const createBusinessInquiry = async (req, res) => {
     });
   }
 
-  if (!allowedBusinessTypes.has(businessType)) {
+  if (
+    (businessType && !allowedBusinessTypes.has(businessType)) ||
+    (!businessType && !hasRegistrationFields)
+  ) {
     return res.status(400).json({
       success: false,
       message: "Please select a valid business type.",
     });
   }
 
-  if (tiktokUsername.length > 24 || (tiktokUsername && !/^[\w.]+$/.test(tiktokUsername))) {
+  if (
+    (hasRegistrationFields && !businessName) ||
+    businessName.length > 160
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide your business name (up to 160 characters).",
+    });
+  }
+
+  if (
+    tiktokUsername.length > 24 ||
+    ((tiktokUsername || hasRegistrationFields) && !/^[\w.]+$/.test(tiktokUsername))
+  ) {
     return res.status(400).json({
       success: false,
       message: "Please provide a valid TikTok username.",
+    });
+  }
+
+  if (
+    hasRegistrationFields &&
+    (!Number.isFinite(monthlyIncome) || monthlyIncome < 0 || monthlyIncome > 1000000000)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide a valid monthly income.",
+    });
+  }
+
+  if (hasRegistrationFields && !goals) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide your primary business goal.",
+    });
+  }
+
+  if (hasRegistrationFields && req.body.consent !== true) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide consent to be contacted by phone.",
     });
   }
 
@@ -93,10 +145,12 @@ const createBusinessInquiry = async (req, res) => {
       name,
       phone,
       email,
-      businessType,
+      ...(businessType && { businessType }),
+      businessName,
       tiktokUsername,
       tiktokProfileLink,
       goals,
+      ...(hasRegistrationFields && { monthlyIncome, consent: true }),
     });
 
     return res.status(201).json({

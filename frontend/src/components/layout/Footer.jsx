@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -37,7 +35,9 @@ export default function Footer() {
           "
         >
           © {currentYear}{" "}
-          <span className="font-bold text-black/65">Adonay TikTok Academy</span>
+          <span className="font-bold text-black/65">
+            አዶናይ ቲክቶክ አካዳሚ
+          </span>
           . መብቱ በሕግ የተጠበቀ ነው።
         </p>
 

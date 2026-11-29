@@ -1,16 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Check,
-  MessageCircle,
-  Play,
-  Sparkles,
-  X,
-  Zap,
-} from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, Play, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+
+import RegistrationFormModal from "./RegistrationFormModal.jsx";
 
 /*
 ===============================================================
@@ -28,9 +20,7 @@ import { useEffect, useState } from "react";
 */
 
 const VIDEO_URL =
-  "https://player.mediadelivery.net/play/773543/88acc664-0a03-4c44-ae49-7a22c07a237d";
-
-const TELEGRAM_URL = "https://t.me/AdonayTiktokAcademyofficialBot";
+  "https://player.mediadelivery.net/play/695187/5c8077e8-19a2-49b0-bde5-972b3c5c005d";
 
 /*
 ===============================================================
@@ -42,7 +32,11 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   const [videoOpen, setVideoOpen] = useState(false);
-  const [accessSelectorOpen, setAccessSelectorOpen] = useState(false);
+  const [registrationOpen, setRegistrationOpen] = useState(false);
+
+  const closeRegistration = useCallback(() => {
+    setRegistrationOpen(false);
+  }, []);
 
   /*
   -------------------------------------------------------------
@@ -70,29 +64,17 @@ export default function Hero() {
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         if (videoOpen) closeVideo();
-        if (accessSelectorOpen) setAccessSelectorOpen(false);
       }
     };
 
-    if (videoOpen || accessSelectorOpen) {
+    if (videoOpen) {
       window.addEventListener("keydown", handleEscape);
     }
 
     return () => {
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [videoOpen, accessSelectorOpen]);
-
-  useEffect(() => {
-    if (!accessSelectorOpen) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [accessSelectorOpen]);
+  }, [videoOpen]);
 
   return (
     <>
@@ -157,53 +139,18 @@ export default function Hero() {
             items-center
             px-5
             pb-12
-            pt-32
+            pt-24
             text-center
             sm:px-8
             sm:pb-16
-            sm:pt-36
-            md:pt-36
+            sm:pt-28
+            md:pt-28
           "
         >
           {/* =================================================
-              LABEL
-          ================================================= */}
-
-          <motion.p
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 6,
-                  }
-            }
-            animate={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 1,
-                    y: 0,
-                  }
-            }
-            transition={{
-              duration: 0.4,
-            }}
-            className="
-              text-[10px]
-              font-black
-              tracking-[0.03em]
-              text-violet-700
-              sm:text-xs
-            "
-          >
-            የአዶናይ የይዘት ፈጠራ ስልጠና
-          </motion.p>
-
-          {/* =================================================
               MAIN HEADLINE
 
-              MUCH SMALLER THAN PREVIOUS VERSION
+              BUSINESS GROWTH HEADLINE
           ================================================= */}
 
           <motion.h1
@@ -242,10 +189,10 @@ export default function Hero() {
               lg:text-[48px]
             "
           >
-            ሰዎች እንዲቆሙ፣ እንዲመለከቱና
+            ቢዝነስዎን በቲክቶክ
             <br />
             <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-pink-600 bg-clip-text text-transparent">
-              እንዲከተሉዎ የሚያደርገውን ምስጢር ይወቁ!
+              ወደ ቀጣዩ ደረጃ ያሳድጉ!
             </span>
           </motion.h1>
 
@@ -284,105 +231,8 @@ export default function Hero() {
               sm:leading-7
             "
           >
-            ጠንካራ እና ተፅዕኖ ፈጣሪ ይዘት ለመፍጠር የሚያስፈልጉ የትኩረት ሳቢነት፣ የታሪክ
-            አነሳስ እና የግል ብራንዲንግ መርሆዎችን ይማሩ።
+            የበለጠ ደንበኛ፣ የበለጠ ሽያጭ፣ የበለጠ ዕድገት። የስኬት ጉዞዎን ዛሬ ይጀምሩ።
           </motion.p>
-
-          {/* =================================================
-              SIMPLE CREDIBILITY
-          ================================================= */}
-
-          <motion.p
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                  }
-            }
-            animate={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 1,
-                  }
-            }
-            transition={{
-              duration: 0.4,
-              delay: shouldReduceMotion ? 0 : 0.2,
-            }}
-            className="
-              mt-3
-              text-[10px]
-              font-bold
-              tracking-[0.02em]
-              text-slate-500
-              sm:text-xs
-            "
-          >
-            6M+ ተከታዮች · 6.5B+ የቪዲዮ እይታዎች
-          </motion.p>
-
-          {/* =================================================
-              VIDEO LABEL
-          ================================================= */}
-
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                  }
-            }
-            animate={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 1,
-                  }
-            }
-            transition={{
-              duration: 0.4,
-              delay: shouldReduceMotion ? 0 : 0.25,
-            }}
-            className="
-              mt-7
-              flex
-              items-center
-              gap-2
-            "
-          >
-            <span
-              className="
-                h-px
-                w-7
-                bg-gradient-to-r from-cyan-400 to-violet-500
-                sm:w-10
-              "
-            />
-
-            <span
-              className="
-                text-[10px]
-                font-black
-                tracking-[0.02em]
-                text-slate-500
-                sm:text-xs
-              "
-            >
-                ይህን አስቀድመው ይመልከቱ
-            </span>
-
-            <span
-              className="
-                h-px
-                w-7
-                bg-gradient-to-r from-violet-500 to-pink-500
-                sm:w-10
-              "
-            />
-          </motion.div>
 
           {/* =================================================
               HORIZONTAL VIDEO
@@ -409,10 +259,7 @@ export default function Hero() {
               duration: 0.55,
               delay: shouldReduceMotion ? 0 : 0.3,
             }}
-            className="
-              mt-3
-              w-full
-            "
+            className="mt-8 w-full"
           >
             <div
               className="
@@ -432,7 +279,7 @@ export default function Hero() {
               >
                 <iframe
                   src={VIDEO_URL}
-                  title="የአዶናይ የይዘት ፈጠራ ስልጠና ቪዲዮ"
+                  title="የአዶናይ ቲክቶክ አካዳሚ ቪዲዮ"
                   className="
                     absolute
                     inset-0
@@ -483,50 +330,6 @@ export default function Hero() {
           </motion.div>
 
           {/* =================================================
-              SHORT MESSAGE
-          ================================================= */}
-
-          <motion.h2
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 8,
-                  }
-            }
-            animate={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 1,
-                    y: 0,
-                  }
-            }
-            transition={{
-              duration: 0.45,
-              delay: shouldReduceMotion ? 0 : 0.38,
-            }}
-            className="
-              mt-7
-              max-w-3xl
-              font-sans
-              text-[19px]
-              font-black
-              leading-[1.5]
-              tracking-[-0.02em]
-              sm:text-[25px]
-              md:text-[30px]
-            "
-          >
-            ቲዎሪ (ጽንሰ-ሐሳብ) አላስተምርም።
-            <br />
-            <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-pink-600 bg-clip-text text-transparent">
-              እኔ የማስተምረው በራሴ ተግባር ላይ ውዬ ውጤት ያመጣሁበትን መንገድ ብቻ ነው።
-            </span>
-          </motion.h2>
-
-          {/* =================================================
               CTA
           ================================================= */}
 
@@ -559,7 +362,7 @@ export default function Hero() {
           >
             <button
               type="button"
-              onClick={() => setAccessSelectorOpen(true)}
+              onClick={() => setRegistrationOpen(true)}
               aria-haspopup="dialog"
               className="
                 group
@@ -591,7 +394,7 @@ export default function Hero() {
                 focus-visible:ring-offset-2
               "
             >
-              <span>አሁኑኑ ይጀምሩ</span>
+              <span>ይመዝገቡ</span>
 
               <span
                 className="
@@ -611,120 +414,8 @@ export default function Hero() {
               </span>
             </button>
           </motion.div>
-
-          {/* =================================================
-              SMALL TRUST LINE
-          ================================================= */}
-
-          <p
-            className="
-              mt-2
-              max-w-md
-              text-[10px]
-              leading-5
-              text-slate-500
-            "
-          >
-            በይዘት ዝግጅት፣ በታዳሚ ዕድገት እና በግል ብራንዲንግ ዙሪያ በተግባር የተመሰረቱ
-            ልምዶች።
-          </p>
         </div>
       </section>
-
-      {accessSelectorOpen && (
-        <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setAccessSelectorOpen(false);
-            }
-          }}
-        >
-          <section
-            lang="am"
-            aria-labelledby="access-selector-title"
-            aria-modal="true"
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/70 bg-white p-5 shadow-[0_30px_100px_rgba(15,23,42,0.28)] sm:p-6"
-            role="dialog"
-          >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-violet-500 to-pink-500" />
-            <button
-              type="button"
-              onClick={() => setAccessSelectorOpen(false)}
-              aria-label="የምርጫ ማያውን ዝጋ"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-            >
-              <X size={17} />
-            </button>
-
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-100 via-violet-100 to-pink-100 text-violet-700">
-              <Sparkles size={18} />
-            </span>
-            <h2
-              className="mt-4 pr-8 text-xl font-black tracking-tight text-slate-900 sm:text-2xl"
-              id="access-selector-title"
-            >
-              የሚፈልጉትን ስልጠና ይምረጡ
-            </h2>
-            <p className="mt-1.5 text-sm leading-6 text-slate-500">
-              ከግብዎ ጋር የሚስማማውን የስልጠና ፕሮግራም ይምረጡ።
-            </p>
-
-            <div className="mt-5 grid gap-3">
-              <a
-                className="group flex items-center gap-3 rounded-2xl border border-cyan-100 bg-gradient-to-r from-cyan-50/80 to-violet-50/70 p-4 transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_12px_28px_rgba(99,102,241,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-                href={TELEGRAM_URL}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-violet-600 shadow-sm">
-                  <Zap size={19} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold text-slate-900">
-                    የቲክቶክ ዕድገት አባልነት
-                  </span>
-                  <span className="mt-0.5 block text-xs leading-5 text-slate-500">
-                    በቴሌግራም ተቀላቅለው ይጀምሩ።
-                  </span>
-                </span>
-                <MessageCircle
-                  className="shrink-0 text-violet-600 transition-transform group-hover:translate-x-0.5"
-                  size={17}
-                />
-              </a>
-
-              <Link
-                className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-pink-200 hover:shadow-[0_12px_28px_rgba(99,102,241,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-                onClick={() => setAccessSelectorOpen(false)}
-                to="/business-registration"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-pink-100 text-violet-700">
-                  <BriefcaseBusiness size={19} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold text-slate-900">
-                    የቲክቶክ ቢዝነስ ማስተርማይንድ
-                  </span>
-                  <span className="mt-0.5 block text-xs leading-5 text-slate-500">
-                    በቢዝነስ ምዝገባ ገጻችን ያመልክቱ።
-                  </span>
-                </span>
-                <ArrowRight
-                  className="shrink-0 text-violet-600 transition-transform group-hover:translate-x-0.5"
-                  size={17}
-                />
-              </Link>
-            </div>
-
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-              <Check size={13} className="text-violet-500" />
-              ለግብዎ የሚስማማውን ቀጣይ እርምጃ ይምረጡ።
-            </p>
-          </section>
-        </div>
-      )}
 
       {/* =====================================================
           VIDEO MODAL
@@ -799,7 +490,7 @@ export default function Hero() {
             <div className="relative aspect-video">
               <iframe
                 src={`${VIDEO_URL}?autoplay=true`}
-                title="የአዶናይ የይዘት ፈጠራ ስልጠና"
+                title="የአዶናይ ቲክቶክ አካዳሚ ቪዲዮ"
                 className="
                   absolute
                   inset-0
@@ -817,6 +508,10 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      )}
+
+      {registrationOpen && (
+        <RegistrationFormModal onClose={closeRegistration} />
       )}
     </>
   );

@@ -23,7 +23,6 @@ const businessInquirySchema = new mongoose.Schema(
     },
     businessType: {
       type: String,
-      required: true,
       enum: [
         "Real Estate Agent",
         "Personal Trainer",
@@ -32,6 +31,21 @@ const businessInquirySchema = new mongoose.Schema(
         "Event Planner",
         "Other Service Business",
       ],
+    },
+    businessName: {
+      type: String,
+      trim: true,
+      default: "",
+      maxlength: 160,
+    },
+    monthlyIncome: {
+      type: Number,
+      min: 0,
+      max: 1000000000,
+    },
+    consent: {
+      type: Boolean,
+      default: false,
     },
     tiktokUsername: {
       type: String,

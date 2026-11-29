@@ -1,36 +1,12 @@
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import Home from "../pages/Home.jsx";
-import ServicesPage from "../pages/ServicesPage.jsx";
-import AboutPage from "../pages/AboutPage.jsx";
-import TestimonialPage from "../pages/TestimonialPage.jsx";
-import RegisterPage from "../pages/RegisterPage.jsx";
-import FAQPage from "../pages/FAQPage.jsx";
-import SeminarCountdownPage from "../pages/SeminarCountdownPage";
-import TelegramEnrollmentFlow from "../pages/TelegramEnrollmentFlow.jsx";
-import BusinessRegistrationPage from "../pages/BusinessRegistrationPage.jsx";
 
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/app" element={<TelegramEnrollmentFlow />} />
-      {/* Home */}
       <Route path="/" element={<Home />} />
-
-      {/* Academy */}
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/services" element={<ServicesPage />} />
-      <Route
-        path="/business-registration"
-        element={<BusinessRegistrationPage />}
-      />
-      <Route path="/testimonial" element={<TestimonialPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-
-      <Route path="/seminar-countdown" element={<SeminarCountdownPage />} />
-
-      {/* Support */}
-      <Route path="/faq" element={<FAQPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
