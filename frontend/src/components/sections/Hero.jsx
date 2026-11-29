@@ -35,19 +35,19 @@ function TrainingCountdown({ remainingMs }) {
   return (
     <section
       aria-label="የስልጠና መጀመሪያ ቆጠራ"
-      className="mt-5 w-full max-w-2xl rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_12px_35px_rgba(15,23,42,0.07)] sm:mt-6 sm:p-5"
+      className="mt-3 w-full max-w-2xl rounded-xl border border-slate-200/80 bg-white/90 px-3 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] sm:mt-4 sm:px-4 sm:py-3"
       lang="am"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="text-xs font-extrabold text-slate-900 sm:text-sm">
             በአካል የሚካሄድ ስልጠና
           </h2>
-          <p className="mt-1 text-xs font-medium text-slate-500">
+          <p className="mt-0.5 text-[10px] font-medium text-slate-500 sm:text-xs">
             መጀመሪያ፡ ታህሳስ 1 ቀን 2019
           </p>
         </div>
-        <span className="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-bold text-violet-700">
+        <span className="shrink-0 rounded-full bg-violet-50 px-2 py-1 text-[9px] font-bold text-violet-700 sm:px-2.5 sm:text-[10px]">
           {remainingMs > 0 ? "በቅርቡ ይጀምራል" : "ስልጠናው ተጀምሯል"}
         </span>
       </div>
@@ -56,25 +56,25 @@ function TrainingCountdown({ remainingMs }) {
         <div
           aria-live="off"
           aria-label="የቀረው ጊዜ"
-          className="grid grid-cols-4 gap-2 sm:gap-3"
+          className="mt-2 grid grid-cols-4 gap-1.5 sm:gap-2"
           role="timer"
         >
           {units.map(({ label, value }) => (
             <div
-              className="rounded-xl bg-slate-50 px-1.5 py-2.5 text-center sm:py-3"
+              className="flex items-baseline justify-center gap-1 rounded-lg bg-slate-50 px-1 py-1 sm:py-1.5"
               key={label}
             >
-              <span className="block font-mono text-xl font-black tabular-nums text-slate-900 sm:text-2xl">
+              <span className="font-mono text-sm font-black tabular-nums text-slate-900 sm:text-base">
                 {String(value).padStart(2, "0")}
               </span>
-              <span className="mt-0.5 block text-[10px] font-semibold text-slate-500 sm:text-xs">
+              <span className="text-[9px] font-semibold text-slate-500 sm:text-[10px]">
                 {label}
               </span>
             </div>
           ))}
         </div>
       ) : (
-        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
+        <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-center text-xs font-bold text-emerald-800">
           ስልጠናው ተጀምሯል
         </p>
       )}
@@ -172,7 +172,7 @@ export default function Hero() {
             items-center
             px-5
             pb-5
-            pt-28
+            pt-24
             text-center
             sm:px-8
             sm:pb-8
@@ -360,11 +360,17 @@ export default function Hero() {
               delay: shouldReduceMotion ? 0 : 0.52,
             }}
             className="
-              mt-6
+              mt-3
               w-full
               max-w-[380px]
             "
           >
+            <div className="mb-2 rounded-lg border border-amber-200/80 bg-amber-50/90 px-3 py-1.5 text-center">
+              <p className="text-[10px] font-extrabold leading-4 text-amber-900 sm:text-xs">
+                <span aria-hidden="true">⏳</span>
+                {" "}የቦታ ብዛት ውስን ነው! 250 ቦታዎች ብቻ፤ አሁኑኑ ይመዝገቡ።
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => setRegistrationOpen(true)}
