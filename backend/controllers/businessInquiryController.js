@@ -32,6 +32,7 @@ const createBusinessInquiry = async (req, res) => {
     req.body.monthlyIncome === "" || req.body.monthlyIncome == null
       ? NaN
       : Number(req.body.monthlyIncome);
+  const phoneDigits = phone.replace(/\D/g, "");
 
   if (!name || name.length > 120) {
     return res.status(400).json({
@@ -40,7 +41,12 @@ const createBusinessInquiry = async (req, res) => {
     });
   }
 
-  if (phone.length < 7 || phone.length > 32) {
+  if (
+    phone.length < 7 ||
+    phone.length > 32 ||
+    phoneDigits.length < 7 ||
+    phoneDigits.length > 15
+  ) {
     return res.status(400).json({
       success: false,
       message: "Please provide a valid phone number.",
@@ -142,6 +148,24 @@ const createBusinessInquiry = async (req, res) => {
   }
 
   try {
+    if (hasRegistrationFields) {
+      const phonePattern = new RegExp(
+        `^\\D*${phoneDigits.split("").join("\\D*")}\\D*$`,
+      );
+      const existingRegistration = await BusinessInquiry.findOne({
+        consent: true,
+        phone: phonePattern,
+      }).lean();
+
+      if (existingRegistration) {
+        return res.status(409).json({
+          success: false,
+          code: "ALREADY_REGISTERED",
+          message: "This phone number is already registered.",
+        });
+      }
+    }
+
     await BusinessInquiry.create({
       name,
       phone,

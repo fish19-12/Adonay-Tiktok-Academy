@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import RegistrationFormModal from "./RegistrationFormModal.jsx";
 
@@ -21,6 +21,66 @@ import RegistrationFormModal from "./RegistrationFormModal.jsx";
 
 const VIDEO_URL =
   "https://iframe.mediadelivery.net/embed/695187/5c8077e8-19a2-49b0-bde5-972b3c5c005d";
+const TRAINING_START_AT = new Date("2026-12-10T00:00:00+03:00").getTime();
+
+function TrainingCountdown({ remainingMs }) {
+  const totalSeconds = Math.floor(remainingMs / 1000);
+  const units = [
+    { label: "ቀን", value: Math.floor(totalSeconds / 86400) },
+    { label: "ሰዓት", value: Math.floor((totalSeconds % 86400) / 3600) },
+    { label: "ደቂቃ", value: Math.floor((totalSeconds % 3600) / 60) },
+    { label: "ሰከንድ", value: totalSeconds % 60 },
+  ];
+
+  return (
+    <section
+      aria-label="የስልጠና መጀመሪያ ቆጠራ"
+      className="mt-5 w-full max-w-2xl rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_12px_35px_rgba(15,23,42,0.07)] sm:mt-6 sm:p-5"
+      lang="am"
+    >
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
+            በአካል የሚካሄድ ስልጠና
+          </h2>
+          <p className="mt-1 text-xs font-medium text-slate-500">
+            መጀመሪያ፡ ታህሳስ 1 ቀን 2019
+          </p>
+        </div>
+        <span className="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-bold text-violet-700">
+          {remainingMs > 0 ? "በቅርቡ ይጀምራል" : "ስልጠናው ተጀምሯል"}
+        </span>
+      </div>
+
+      {remainingMs > 0 ? (
+        <div
+          aria-live="off"
+          aria-label="የቀረው ጊዜ"
+          className="grid grid-cols-4 gap-2 sm:gap-3"
+          role="timer"
+        >
+          {units.map(({ label, value }) => (
+            <div
+              className="rounded-xl bg-slate-50 px-1.5 py-2.5 text-center sm:py-3"
+              key={label}
+            >
+              <span className="block font-mono text-xl font-black tabular-nums text-slate-900 sm:text-2xl">
+                {String(value).padStart(2, "0")}
+              </span>
+              <span className="mt-0.5 block text-[10px] font-semibold text-slate-500 sm:text-xs">
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
+          ስልጠናው ተጀምሯል
+        </p>
+      )}
+    </section>
+  );
+}
 
 /*
 ===============================================================
@@ -32,9 +92,21 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   const [registrationOpen, setRegistrationOpen] = useState(false);
+  const [remainingMs, setRemainingMs] = useState(() =>
+    Math.max(0, TRAINING_START_AT - Date.now()),
+  );
 
   const closeRegistration = useCallback(() => {
     setRegistrationOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const updateCountdown = () => {
+      setRemainingMs(Math.max(0, TRAINING_START_AT - Date.now()));
+    };
+    const intervalId = window.setInterval(updateCountdown, 1000);
+
+    return () => window.clearInterval(intervalId);
   }, []);
 
   return (
@@ -99,11 +171,11 @@ export default function Hero() {
             flex-col
             items-center
             px-5
-            pb-8
+            pb-5
             pt-28
             text-center
             sm:px-8
-            sm:pb-12
+            sm:pb-8
             sm:pt-32
           "
         >
@@ -259,6 +331,8 @@ export default function Hero() {
               </div>
             </div>
           </motion.div>
+
+          <TrainingCountdown remainingMs={remainingMs} />
 
           {/* =================================================
               CTA

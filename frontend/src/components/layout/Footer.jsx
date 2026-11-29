@@ -13,12 +13,12 @@ export default function Footer() {
           justify-between
           gap-2
           px-4
-          py-2
+          py-1.5
           text-center
           sm:flex-row
           sm:gap-3
           sm:px-8
-          sm:py-2.5
+          sm:py-2
           sm:text-left
         "
       >

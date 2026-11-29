@@ -60,6 +60,7 @@ export default function RegistrationFormModal({ onClose }) {
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
   const [error, setError] = useState("");
   const [apiWarmState, setApiWarmState] = useState("warming");
@@ -126,6 +127,12 @@ export default function RegistrationFormModal({ onClose }) {
       setSubmitted(true);
       toast.success("ምዝገባዎ ተልኳል።");
     } catch (requestError) {
+      if (requestError.response?.data?.code === "ALREADY_REGISTERED") {
+        setAlreadyRegistered(true);
+        toast("ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል።");
+        return;
+      }
+
       const message =
         requestErrorMessages[requestError.response?.data?.message] ||
         "ምዝገባዎን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።";
@@ -145,7 +152,9 @@ export default function RegistrationFormModal({ onClose }) {
     >
       <section
         aria-labelledby={
-          submitted ? "registration-success-title" : "registration-title"
+          submitted || alreadyRegistered
+            ? "registration-success-title"
+            : "registration-title"
         }
         aria-modal="true"
         className="relative mx-auto my-2 max-h-[calc(100dvh-1rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/70 bg-white shadow-[0_30px_100px_rgba(15,23,42,0.3)] sm:my-6 sm:max-h-[calc(100dvh-3rem)]"
@@ -163,7 +172,7 @@ export default function RegistrationFormModal({ onClose }) {
         </button>
 
         <div className="p-5 sm:p-8">
-          {submitted ? (
+          {submitted || alreadyRegistered ? (
             <div
               aria-live="polite"
               className="flex flex-col items-center py-10 text-center sm:py-14"
@@ -172,24 +181,31 @@ export default function RegistrationFormModal({ onClose }) {
                 <CheckCircle2 size={32} />
               </span>
               <span className="mt-5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                ምዝገባ ተልኳል
+                {alreadyRegistered
+                  ? "ቀድሞ ተመዝግቧል"
+                  : "ምዝገባ ተልኳል"}
               </span>
               <h2
                 className="mt-3 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl"
                 id="registration-success-title"
               >
-                እናመሰግናለን፣ {submittedName}!
+                {alreadyRegistered
+                  ? "መረጃዎን አግኝተናል"
+                  : `እናመሰግናለን፣ ${submittedName}!`}
               </h2>
               <p className="mt-2 max-w-md text-sm leading-6 text-slate-600 sm:text-base">
-                ለአዶናይ ቲክቶክ አካዳሚ ምዝገባ ስለመረጡ እናመሰግናለን።
+                {alreadyRegistered
+                  ? "ይህ ስልክ ቁጥር ቀድሞ በአካዳሚው የምዝገባ ስርዓት ተመዝግቧል። ቅጹን ደግመው መላክ አያስፈልግም።"
+                  : "ለአዶናይ ቲክቶክ አካዳሚ ምዝገባ ስለመረጡ እናመሰግናለን።"}
               </p>
               <div className="mt-6 w-full max-w-lg rounded-2xl border border-violet-100 bg-gradient-to-br from-slate-50 via-white to-violet-50/70 p-4 text-left sm:p-5">
                 <p className="text-sm font-bold text-slate-900">
                   ቀጣይ እርምጃ
                 </p>
                 <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                  ቡድናችን ያስገቡትን መረጃ እየገመገመ ነው። ስለ ምዝገባዎ ለማረጋገጥ
-                  በተመዘገቡት ስልክ ቁጥር እናገኝዎታለን።
+                  ቡድናችን ያስገቡትን መረጃ እየገመገመ ነው። ምዝገባዎን ለማረጋገጥ
+                  እና በሚቀጥለው ሂደት ለመምራት በተመዘገቡት ስልክ ቁጥር በቅርቡ
+                  እናገኝዎታለን።
                 </p>
               </div>
               <p className="mt-4 max-w-md text-xs leading-5 text-slate-500 sm:text-sm">

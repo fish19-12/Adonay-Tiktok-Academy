@@ -55,12 +55,15 @@ test("requires consent before accepting a new registration", async (t) => {
 
 test("stores the registration fields and confirmed consent", async (t) => {
   const originalCreate = BusinessInquiry.create;
+  const originalFindOne = BusinessInquiry.findOne;
   let savedRegistration;
+  BusinessInquiry.findOne = () => ({ lean: async () => null });
   BusinessInquiry.create = async (registration) => {
     savedRegistration = registration;
   };
   t.after(() => {
     BusinessInquiry.create = originalCreate;
+    BusinessInquiry.findOne = originalFindOne;
   });
 
   const response = createResponse();
@@ -71,6 +74,36 @@ test("stores the registration fields and confirmed consent", async (t) => {
   assert.equal(savedRegistration.monthlyIncome, validRegistration.monthlyIncome);
   assert.equal(savedRegistration.consent, true);
   assert.equal(savedRegistration.goals, "Grow my business using TikTok.");
+});
+
+test("rejects a repeated phone number for the new registration form", async (t) => {
+  const originalCreate = BusinessInquiry.create;
+  const originalFindOne = BusinessInquiry.findOne;
+  let created = false;
+  let duplicateQuery;
+
+  BusinessInquiry.findOne = (query) => {
+    duplicateQuery = query;
+    return {
+      lean: async () => ({ _id: "existing-registration" }),
+    };
+  };
+  BusinessInquiry.create = async () => {
+    created = true;
+  };
+  t.after(() => {
+    BusinessInquiry.create = originalCreate;
+    BusinessInquiry.findOne = originalFindOne;
+  });
+
+  const response = createResponse();
+  await createBusinessInquiry({ body: validRegistration }, response);
+
+  assert.equal(response.statusCode, 409);
+  assert.equal(response.body.code, "ALREADY_REGISTERED");
+  assert.equal(duplicateQuery.consent, true);
+  assert.equal(duplicateQuery.phone.test("+251 911 111 111"), true);
+  assert.equal(created, false);
 });
 
 test("lists only homepage registration submissions with contact consent", async (t) => {
