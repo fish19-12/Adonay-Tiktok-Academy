@@ -2,7 +2,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer lang="am" className="border-t border-black/[0.07] bg-[#faf8f5]">
+    <footer lang="am" className="border-t border-slate-200/80 bg-[#faf8f5]">
       <div
         className="
           mx-auto
@@ -13,12 +13,12 @@ export default function Footer() {
           justify-between
           gap-3
           px-5
-          py-5
+          py-4
           text-center
           sm:flex-row
           sm:gap-4
           sm:px-8
-          sm:py-6
+          sm:py-5
           sm:text-left
         "
       >
@@ -28,10 +28,10 @@ export default function Footer() {
 
         <p
           className="
-            text-[10px]
+            text-[11px]
             leading-5
             text-black/40
-            sm:text-[11px]
+            sm:text-xs
           "
         >
           © {currentYear}{" "}

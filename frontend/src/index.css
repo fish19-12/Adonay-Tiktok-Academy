@@ -109,8 +109,8 @@ body {
 
   overflow-x: hidden;
 
-  background: var(--academy-bg);
-  color: var(--academy-white);
+  background: #faf8f5;
+  color: #0f172a;
 }
 
 .app-main {
@@ -122,6 +122,8 @@ body {
   flex: 1 0 auto;
 
   overflow-x: clip;
+
+  background: #faf8f5;
 }
 
 /* ============================================================
