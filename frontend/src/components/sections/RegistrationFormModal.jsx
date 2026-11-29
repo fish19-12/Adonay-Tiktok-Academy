@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
-import api from "../../services/api";
+import api, { warmApi } from "../../services/api";
 
 const initialForm = {
   name: "",
@@ -62,17 +62,28 @@ export default function RegistrationFormModal({ onClose }) {
   const [submitted, setSubmitted] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
   const [error, setError] = useState("");
+  const [apiWarmState, setApiWarmState] = useState("warming");
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    let active = true;
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") onClose();
     };
 
+    warmApi()
+      .then(() => {
+        if (active) setApiWarmState("ready");
+      })
+      .catch(() => {
+        if (active) setApiWarmState("unavailable");
+      });
+
     window.addEventListener("keydown", handleKeyDown);
     return () => {
+      active = false;
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
@@ -208,6 +219,22 @@ export default function RegistrationFormModal({ onClose }) {
                   እባክዎ የሚከተሉትን መረጃዎች ይሙሉ።
                 </p>
               </div>
+
+              {apiWarmState !== "ready" && (
+                <p
+                  aria-live="polite"
+                  className={`mt-4 rounded-xl border px-3.5 py-2.5 text-xs leading-5 ${
+                    apiWarmState === "warming"
+                      ? "border-cyan-100 bg-cyan-50 text-cyan-800"
+                      : "border-amber-200 bg-amber-50 text-amber-800"
+                  }`}
+                  role="status"
+                >
+                  {apiWarmState === "warming"
+                    ? "የምዝገባ አገልግሎቱን እያዘጋጀን ነው፤ እባክዎ ቅጹን ይሙሉ።"
+                    : "አገልግሎቱን ማግኘት አልተቻለም። የበይነመረብ ግንኙነትዎን ያረጋግጡና እንደገና ይላኩ።"}
+                </p>
+              )}
 
               <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
                 <div className="grid gap-4 sm:grid-cols-2">
