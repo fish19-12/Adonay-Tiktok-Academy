@@ -8,30 +8,30 @@ const Registration = require("../models/Registration");
 const WEBSITE_URL = "https://www.adonaytiktokacademy.com";
 const DEFAULT_MINI_APP_URL = "https://www.adonaytiktokacademy.com/app";
 const FAQ_ANSWER =
-  "<b>❔ ACADEMY FAQ</b>\n\n" +
-  "<b>🎬 What will I learn?</b>\nShort-form content, TikTok strategy, audience communication, and personal branding.\n\n" +
-  "<b>📝 How do I register?</b>\nTap <b>Launch Academy App</b>, choose registration, complete the form, and submit your payment screenshot. Support reviews it and emails you the decision.\n\n" +
-  "<b>🌱 Do I need TikTok experience?</b>\nNo. Training is practical and suitable for beginners and active creators alike.\n\n" +
-  "<b>👥 Who is it for?</b>\nCreators, entrepreneurs, professionals, agents, and businesses.\n\n" +
-  "<b>📍 Where is current training held?</b>\nReal Estate Agency Training is face-to-face. Check the Academy App for current program details.";
+  "<b>❔ ተደጋጋሚ ጥያቄዎች</b>\n\n" +
+  "<b>🎬 በስልጠናው ምን እማራለሁ?</b>\nየአጭር ቪዲዮ ይዘት አፈጣጠር፣ የቲክቶክ ስትራቴጂ፣ ታዳሚን ማግኘትና የግል ብራንድ ግንባታን ይማራሉ።\n\n" +
+  "<b>📝 እንዴት እመዝገባለሁ?</b>\nከታች ያለውን <b>አካዳሚውን ይክፈቱ</b> የሚለውን ቁልፍ ይጫኑ፣ የምዝገባ ቅጹን ይሙሉና ያስገቡ። የሚቀጥለውን እርምጃ ቡድናችን ያሳውቅዎታል።\n\n" +
+  "<b>🌱 ቀድሞ የቲክቶክ ልምድ ያስፈልጋል?</b>\nአያስፈልግም። ስልጠናው ለጀማሪዎችም ሆነ ለይዘት ፈጣሪዎች ተስማሚ በሆነ ተግባራዊ መንገድ ይካሄዳል።\n\n" +
+  "<b>👥 ስልጠናው ለማን ነው?</b>\nለይዘት ፈጣሪዎች፣ ለሥራ ፈጣሪዎች፣ ለባለሙያዎችና ለንግድ ድርጅቶች።\n\n" +
+  "<b>📍 ስልጠናው የት ይካሄዳል?</b>\nየሪል እስቴት ወኪሎች ስልጠና በአካል ይካሄዳል። ስለ ሌሎች ፕሮግራሞች ዝርዝር በአካዳሚው መተግበሪያ ይመልከቱ።";
 const ABOUT_ANSWER =
-  "<b>✨ ADONAY TIKTOK ACADEMY</b>\n" +
-  "A practical learning platform for TikTok, short-form content, personal branding, and digital growth. We make digital education clearer, more practical, and useful in real life.\n\n" +
-  "<b>👤 FOUNDER &amp; ACADEMY LEAD</b>\n" +
+  "<b>✨ አዶናይ ቲክቶክ አካዳሚ</b>\n" +
+  "በቲክቶክ፣ በአጭር ቪዲዮ ይዘት፣ በግል ብራንድ ግንባታና በዲጂታል ዕድገት ላይ ተግባራዊ እውቀት የሚያገኙበት የትምህርት መድረክ ነው።\n\n" +
+  "<b>👤 መስራችና የአካዳሚው መሪ</b>\n" +
   "<b>Adonay hailemikael</b>\n" +
-  "Building practical digital skills through content, strategy, and education.\n\n" +
-  "<b>01 · OUR MISSION</b>\n" +
-  "Make practical digital learning accessible, helping people build stronger skills, brands, businesses, and opportunities online.\n\n" +
-  "<b>02 · OUR PHILOSOPHY</b>\n" +
-  "Information matters when you can use it. We focus on clear strategy, practical understanding, and real-world action.\n\n" +
-  "<b>03 · OUR COMMUNITY</b>\n" +
-  "A learning environment for creators, professionals, businesses, and future digital leaders.\n\n" +
-  "<b>🚀 WHAT YOU’LL BUILD</b>\n" +
-  "✦ <b>Content</b> · Create stronger short-form videos\n" +
-  "✦ <b>Strategy</b> · Post with intention\n" +
-  "✦ <b>Audience</b> · Reach and connect with the right people\n" +
-  "✦ <b>Confidence</b> · Keep using your skills to grow\n\n" +
-  "<i>Learn. Create. Grow.</i>";
+  "በይዘት አፈጣጠር፣ በስትራቴጂና በትምህርት ተግባራዊ የዲጂታል ክህሎቶችን እንዲገነቡ ይመራሉ።\n\n" +
+  "<b>01 · ተልዕኮአችን</b>\n" +
+  "ሰዎች በዲጂታል ዓለም የተሻለ ክህሎት፣ ብራንድ፣ ንግድና ዕድል እንዲገነቡ ተግባራዊ ትምህርትን ተደራሽ ማድረግ።\n\n" +
+  "<b>02 · አቀራረባችን</b>\n" +
+  "እውቀት በተግባር ሲውል ውጤት ያመጣል። ግልጽ ስትራቴጂን፣ ተግባራዊ ግንዛቤንና በእውነተኛ ሥራ ላይ መተግበርን እናበረታታለን።\n\n" +
+  "<b>03 · ማህበረሰባችን</b>\n" +
+  "ለይዘት ፈጣሪዎች፣ ለባለሙያዎች፣ ለንግድ ድርጅቶችና ለወደፊት የዲጂታል መሪዎች የተዘጋጀ የመማሪያ ማህበረሰብ።\n\n" +
+  "<b>🚀 የሚያዳብሩት</b>\n" +
+  "✦ <b>ይዘት</b> · ጠንካራ አጭር ቪዲዮዎችን መፍጠር\n" +
+  "✦ <b>ስትራቴጂ</b> · በዓላማ መለጠፍ\n" +
+  "✦ <b>ታዳሚ</b> · ትክክለኛውን ሰው ማግኘትና ማገናኘት\n" +
+  "✦ <b>በራስ መተማመን</b> · ችሎታዎን በማዳበር ማደግ\n\n" +
+  "<i>ይማሩ። ይፍጠሩ። ያድጉ።</i>";
 let activeBot = null;
 let pollingActive = false;
 let pollingFailureStatus = null;
@@ -129,11 +129,11 @@ function miniAppUrl(screen) {
   return url.toString();
 }
 
-function appButton(screen, label = "Open Academy App") {
+function appButton(screen, label = "አካዳሚውን ይክፈቱ") {
   const url = miniAppUrl(screen);
   return url
     ? Markup.button.webApp(label, url)
-    : Markup.button.url("Open Academy Website", websiteUrl(screen));
+    : Markup.button.url("ድረ ገጹን ይክፈቱ", websiteUrl(screen));
 }
 
 function supportUrl() {
@@ -222,22 +222,22 @@ async function notifyPaymentReview(registration, receiptBuffer, mimeType) {
       ? process.env.PAYMENT_CBE_ACCOUNT_NUMBER
       : process.env.PAYMENT_TELEBIRR_NUMBER;
   const caption =
-    `<b>Payment proof to review</b>\n\n` +
-    `<b>Applicant:</b> ${escapeHtml(registration.name)}\n` +
-    `<b>Phone:</b> ${escapeHtml(registration.phone)}\n` +
-    `<b>Email:</b> ${escapeHtml(registration.email)}\n` +
-    `<b>Method:</b> ${method}\n` +
-    `<b>Amount:</b> ${escapeHtml(registration.paymentAmountEtb)} ETB\n` +
-    `<b>Paid to:</b> ${escapeHtml(account || "Configured account")}\n` +
-    `<b>Registration:</b> <code>${registration._id}</code>`;
+    `<b>የክፍያ ማረጋገጫ - እባክዎ ይመርምሩ</b>\n\n` +
+    `<b>የተመዝጋቢ ስም:</b> ${escapeHtml(registration.name)}\n` +
+    `<b>ስልክ:</b> ${escapeHtml(registration.phone)}\n` +
+    `<b>ኢሜይል:</b> ${escapeHtml(registration.email)}\n` +
+    `<b>የክፍያ ዘዴ:</b> ${method}\n` +
+    `<b>መጠን:</b> ${escapeHtml(registration.paymentAmountEtb)} ብር\n` +
+    `<b>የተከፈለው ሂሳብ:</b> ${escapeHtml(account || "የተዋቀረ ሂሳብ")}\n` +
+    `<b>የምዝገባ ቁጥር:</b> <code>${registration._id}</code>`;
   const keyboard = Markup.inlineKeyboard([
     [
       Markup.button.callback(
-        "Approve payment",
+        "✅ ክፍያውን አጽድቅ",
         `pay:approve:${registration._id}`,
       ),
       Markup.button.callback(
-        "Reject payment",
+        "❌ ክፍያውን ውድቅ አድርግ",
         `pay:reject:${registration._id}`,
       ),
     ],
@@ -265,27 +265,33 @@ async function notifyPaymentReview(registration, receiptBuffer, mimeType) {
 
 function welcomeKeyboard() {
   return Markup.inlineKeyboard([
-    [Markup.button.webApp("🚀 Launch Academy App", miniAppUrl("home"))],
     [
-      Markup.button.callback("❔ FAQs", "faq"),
-      Markup.button.callback("✨ About", "about"),
+      Markup.button.webApp(
+        "👤 TikTok for Personal (ለግል አጠቃቀም)",
+        miniAppUrl("training"),
+      ),
     ],
-    [Markup.button.url("💬 Contact Support", supportUrl())],
+    [
+      Markup.button.webApp(
+        "🏢 TikTok for Business (ለንግድ ስራ)",
+        miniAppUrl("home"),
+      ),
+    ],
   ]);
 }
 
 const welcomeText = (name = "") =>
-  `🚀 <b>WELCOME TO ADONAY TIKTOK ACADEMY!</b>\n\n` +
-  `${name ? `Welcome, ${escapeHtml(name)}! 👋\n\n` : ""}` +
-  "Turn your creativity into influence. ✨\n\n" +
-  "🎓 Learn practical skills\n" +
-  "📈 Master audience growth\n" +
-  "🎯 Build your personal brand\n" +
-  "💡 Discover content strategies\n" +
-  "🔴 Join live webinars\n" +
-  "📚 Access exclusive learning resources\n\n" +
-  "🔥 <b>Learn. Create. Grow. Make an Impact.</b>\n\n" +
-  "👇 Start your journey today!";
+  `🚀 <b>እንኳን ወደ ADONAY TIKTOK ACADEMY በደህና መጡ!</b>\n\n` +
+  `${name ? `👋 እንኳን ደህና መጡ፣ ${escapeHtml(name)}!\n\n` : "👋 የቲክቶክ የስኬት ጉዞዎን ከእኛ ጋር ይጀምሩ!\n\n"}` +
+  `${name ? "የቲክቶክ የስኬት ጉዞዎን ከእኛ ጋር ይጀምሩ!\n\n" : ""}` +
+  "የትኛውን ዓይነት ስልጠና መማር ይፈልጋሉ? 👇\n\n" +
+  "👤 <b>TikTok for Personal</b> (ለግል አጠቃቀም)\n" +
+  "የግል አካውንትዎን ለማሳደግ፣ ይዘት ለመፍጠር እና ታዋቂነትዎን ለማሳደግ።\n\n" +
+  "🏢 <b>TikTok for Business</b> (ለንግድ ስራ)\n" +
+  "ቢዝነስዎን ለማስተዋወቅ፣ ደንበኞችን ለማፍራት እና ሽያጭዎን ለማሳደግ።\n\n" +
+  "👇 ከታች ካሉት ሁለት አማራጮች አንዱን በመምረጥ ምዝገባዎን ይጀምሩ!\n\n" +
+  "🚀 <b>ADONAY TIKTOK ACADEMY</b>\n" +
+  "<i>Where Creativity Meets Growth! ✨</i>";
 
 async function createApprovedCommunityInvites(
   registration,
@@ -567,20 +573,22 @@ function startTelegramBot() {
   bot.start(sendWelcome);
   bot.help((ctx) =>
     ctx.reply(
-      "<b>What this bot can do</b>\n🚀 Open the Academy Mini App\n📝 Start a training registration\n🎓 Show available training\n📅 List public upcoming webinars\n❔ Answer common academy questions\n📣 Share the official announcements channel\n💬 Connect you with support\n\n<b>Commands</b>\n/start - Welcome and quick actions\n/register - Apply for training\n/courses - Available programs\n/account - Open your profile\n/payments - Payment guidance\n/webinars - Upcoming public webinars\n/announcements - Academy updates\n/faq - Common questions\n/support - Contact support\n/about - About the academy",
+      "<b>🤖 የአካዳሚው ቦት እገዛ</b>\n\n🚀 የአካዳሚውን መተግበሪያ ይክፈቱ\n📝 ለስልጠና ይመዝገቡ\n🎓 ያሉ ስልጠናዎችን ይመልከቱ\n📅 መጪ ዌቢናሮችን ይወቁ\n❔ ስለ አካዳሚው መረጃ ያግኙ\n💬 የድጋፍ ቡድኑን ያነጋግሩ\n\n<b>📌 ትዕዛዞች</b>\n/start - የአካዳሚውን ምናሌ ይክፈቱ\n/register - ለስልጠና ይመዝገቡ\n/courses - የስልጠና ፕሮግራሞች\n/account - የመለያ አማራጮች\n/payments - የክፍያ መረጃ\n/webinars - መጪ ዌቢናሮች\n/announcements - የአካዳሚው ዜናዎች\n/faq - ተደጋጋሚ ጥያቄዎች\n/support - ድጋፍ ያግኙ\n/about - ስለ አካዳሚው",
       { ...welcomeKeyboard(), parse_mode: "HTML" },
     ),
   );
   bot.command("register", (ctx) =>
     ctx.reply(
-      "Apply for an academy training program using the registration form.",
-      Markup.inlineKeyboard([[appButton("register", "📝 Open Registration")]]),
+      "አካዳሚው የሚያቀርበውን ስልጠና ለመከታተል የምዝገባ ቅጹን ይሙሉ።",
+      Markup.inlineKeyboard([
+        [appButton("register", "📝 የምዝገባ ቅጹን ይክፈቱ")],
+      ]),
     ),
   );
   bot.command("chatid", (ctx) => {
     if (!["group", "supergroup", "channel"].includes(ctx.chat?.type)) {
       return ctx.reply(
-        "Use /chatid inside the student group. For detected group and channel IDs, send /chatids to me privately.",
+        "የቡድኑን መለያ ቁጥር ለማየት /chatid በቡድኑ ውስጥ ይጠቀሙ። የተገኙ የቡድንና የቻናል መለያዎችን ለማየት /chatids በግል ውይይት ይላኩ።",
       );
     }
     return ctx.reply(`Chat ID: <code>${escapeHtml(ctx.chat.id)}</code>`, {
@@ -590,11 +598,11 @@ function startTelegramBot() {
   bot.command("chatids", (ctx) => {
     if (!adminTelegramIds().has(String(ctx.from?.id || ""))) {
       return ctx.reply(
-        "This command is available to configured academy admins only.",
+        "ይህን ትዕዛዝ መጠቀም የሚችሉት የአካዳሚው አስተዳዳሪዎች ብቻ ናቸው።",
       );
     }
     if (ctx.chat?.type !== "private") {
-      return ctx.reply("For privacy, send /chatids to me in a private chat.");
+      return ctx.reply("ለግላዊነትዎ /chatids ትዕዛዙን በግል ውይይት ይላኩ።");
     }
     const { listDiscoveredTelegramChats } = require("./chatDiscovery");
     return ctx.reply(formatDiscoveredChatIds(listDiscoveredTelegramChats()), {
@@ -603,10 +611,10 @@ function startTelegramBot() {
   });
   bot.command("myid", (ctx) => {
     if (ctx.chat?.type !== "private") {
-      return ctx.reply("For privacy, send /myid to me in a private chat.");
+      return ctx.reply("ለግላዊነትዎ /myid ትዕዛዙን በግል ውይይት ይላኩ።");
     }
     return ctx.reply(
-      `Your Telegram user ID: <code>${escapeHtml(ctx.from.id)}</code>`,
+      `የቴሌግራም መለያ ቁጥርዎ፦ <code>${escapeHtml(ctx.from.id)}</code>`,
       {
         parse_mode: "HTML",
       },
@@ -620,24 +628,24 @@ function startTelegramBot() {
           `• <b>${escapeHtml(program.title)}</b>\n${escapeHtml(program.description)}`,
       );
     const details = programs.length
-      ? `${programs.join("\n\n")}\n\nMore programs will be announced when registration opens.`
-      : "There are no programs open for registration right now.";
-    return ctx.reply(`<b>Available training</b>\n\n${details}`, {
+      ? `${programs.join("\n\n")}\n\nምዝገባ ሲከፈት ሌሎች ፕሮግራሞችንም እናሳውቃለን።`
+      : "በአሁኑ ጊዜ ምዝገባ የተከፈተለት ፕሮግራም የለም።";
+    return ctx.reply(`<b>🎓 የሚገኙ ስልጠናዎች</b>\n\n${details}`, {
       ...Markup.inlineKeyboard([
-        [appButton("training", "🎬 Explore Programs")],
+        [appButton("training", "🎬 ፕሮግራሞችን ይመልከቱ")],
       ]),
       parse_mode: "HTML",
     });
   });
   bot.command("account", (ctx) =>
     ctx.reply(
-      "Open your profile in the Academy App. Telegram identity is checked by the app; academy registration and payment records are not linked to this profile yet.",
-      Markup.inlineKeyboard([[appButton("profile", "👤 Open My Account")]]),
+      "የአካዳሚውን መተግበሪያ በመክፈት የመለያ አማራጮችን ይመልከቱ። የቴሌግራም መለያዎ በመተግበሪያው ይረጋገጣል፤ የአካዳሚው ምዝገባና የክፍያ መረጃ ግን ከዚህ መለያ ጋር ገና አልተገናኘም።",
+      Markup.inlineKeyboard([[appButton("profile", "👤 መለያዬን ይክፈቱ")]]),
     ),
   );
   bot.command("payments", (ctx) =>
     ctx.reply(
-      "Open the Academy App registration form to view the official CBE and Telebirr instructions and upload your receipt screenshot. Academy support reviews submitted proof in a private admin chat. Do not send payment credentials or receipts to public chats or unverified accounts.",
+      "ይፋዊ የCBEና የTelebirr የክፍያ መመሪያዎችን ለማየትና የክፍያ ደረሰኝዎን ለማስገባት የአካዳሚውን መተግበሪያ ይክፈቱ። የይለፍ ቃልዎን፣ የክፍያ መረጃዎን ወይም ደረሰኝዎን በይፋዊ ውይይት ወይም ላልታወቀ ሰው አይላኩ።",
     ),
   );
   bot.command("webinars", async (ctx) => {
@@ -655,39 +663,43 @@ function startTelegramBot() {
         .lean();
     } catch {
       return ctx.reply(
-        "Upcoming webinar details are temporarily unavailable. Open the Academy App to check again.",
-        Markup.inlineKeyboard([[appButton("webinars", "📅 Open Webinars")]]),
+        "የሚመጡ ዌቢናሮች መረጃ ለጊዜው አልተገኘም። እባክዎ በአካዳሚው መተግበሪያ ይመልከቱ።",
+        Markup.inlineKeyboard([
+          [appButton("webinars", "📅 ዌቢናሮችን ይመልከቱ")],
+        ]),
       );
     }
     const details = sessions.length
       ? sessions
           .map((session) => {
             const date = session.scheduledAt
-              ? new Date(session.scheduledAt).toLocaleString("en", {
+              ? new Date(session.scheduledAt).toLocaleString("am-ET", {
                   dateStyle: "medium",
                   timeStyle: "short",
                 })
-              : "Time to be announced";
+              : "ሰዓቱ በቅርቡ ይገለጻል";
             return `• <b>${escapeHtml(session.title)}</b>\n${escapeHtml(date)}`;
           })
           .join("\n\n")
-      : "No upcoming public webinars are scheduled right now.";
-    return ctx.reply(`<b>Upcoming webinars</b>\n\n${details}`, {
-      ...Markup.inlineKeyboard([[appButton("webinars", "📅 Open Webinars")]]),
+      : "በአሁኑ ጊዜ የታቀደ የሕዝብ ዌቢናር የለም።";
+    return ctx.reply(`<b>📅 መጪ ዌቢናሮች</b>\n\n${details}`, {
+      ...Markup.inlineKeyboard([
+        [appButton("webinars", "📅 ዌቢናሮችን ይመልከቱ")],
+      ]),
       parse_mode: "HTML",
     });
   });
   bot.command("announcements", (ctx) => {
     return ctx.reply(
-      "Academy group and channel invitations are provided in your Academy App after your registration is approved.",
+      "ምዝገባዎ ከተፈቀደ በኋላ የአካዳሚውን የቡድንና የቻናል መጋበዣ አገናኞች በመተግበሪያው ያገኛሉ።",
     );
   });
   bot.command("faq", (ctx) => ctx.reply(FAQ_ANSWER, { parse_mode: "HTML" }));
   bot.command("support", (ctx) =>
     ctx.reply(
-      "Contact academy support here. Never share passwords or payment credentials.",
+      "ከአካዳሚው የድጋፍ ቡድን ጋር ለመገናኘት ከታች ያለውን ቁልፍ ይጫኑ። የይለፍ ቃልዎን ወይም የክፍያ ሚስጥራዊ መረጃዎን አያጋሩ።",
       Markup.inlineKeyboard([
-        [Markup.button.url("💬 Message Support", supportUrl())],
+        [Markup.button.url("💬 ድጋፍን ያነጋግሩ", supportUrl())],
       ]),
     ),
   );
@@ -699,14 +711,14 @@ function startTelegramBot() {
     const screen = ctx.match[1];
     await ctx.answerCbQuery();
     return ctx.reply(
-      `Open ${screen === "training" ? "training programs" : screen} in the Academy App.`,
-      Markup.inlineKeyboard([[appButton(screen, "🚀 Open in Academy App")]]),
+      "በአካዳሚው መተግበሪያ ውስጥ ይቀጥሉ።",
+      Markup.inlineKeyboard([[appButton(screen, "🚀 በአካዳሚው ይቀጥሉ")]]),
     );
   });
   bot.action("payments", async (ctx) => {
     await ctx.answerCbQuery();
     return ctx.reply(
-      "Open the Academy App registration form to view the official CBE and Telebirr instructions and upload your receipt screenshot. Academy support reviews submitted proof in a private admin chat. Do not send payment credentials or receipts to public chats or unverified accounts.",
+      "ይፋዊ የCBEና የTelebirr የክፍያ መመሪያዎችን ለማየትና የክፍያ ደረሰኝዎን ለማስገባት የአካዳሚውን መተግበሪያ ይክፈቱ። የይለፍ ቃልዎን፣ የክፍያ መረጃዎን ወይም ደረሰኝዎን በይፋዊ ውይይት ወይም ላልታወቀ ሰው አይላኩ።",
     );
   });
   bot.action("faq", async (ctx) => {
@@ -721,7 +733,7 @@ function startTelegramBot() {
   bot.action(/^pay:(approve|reject):([a-f\d]{24})$/i, async (ctx) => {
     const actorId = String(ctx.from?.id || "");
     if (!adminTelegramIds().has(actorId)) {
-      await ctx.answerCbQuery("You are not authorized to review payments.", {
+      await ctx.answerCbQuery("ይህን ክፍያ የመገምገም ፈቃድ የለዎትም።", {
         show_alert: true,
       });
       return;
@@ -731,26 +743,26 @@ function startTelegramBot() {
     try {
       const result = await reviewRegistrationPayment(ctx.match[2], decision);
       if (result.result === "not_found") {
-        await ctx.answerCbQuery("Registration not found.", {
+        await ctx.answerCbQuery("ምዝገባው አልተገኘም።", {
           show_alert: true,
         });
         return;
       }
       if (result.result === "already_reviewed") {
         await ctx.answerCbQuery(
-          `This payment was already ${result.registration.paymentStatus}.`,
+          `ይህ ክፍያ ከዚህ በፊት ${result.registration.paymentStatus === "approved" ? "ጸድቋል" : "ውድቅ ተደርጓል"}።`,
           { show_alert: true },
         );
         return;
       }
 
       await ctx.answerCbQuery(
-        decision === "approved" ? "Payment approved." : "Payment rejected.",
+        decision === "approved" ? "ክፍያው ጸድቋል።" : "ክፍያው ውድቅ ተደርጓል።",
       );
       const previousCaption = ctx.callbackQuery.message.caption || "";
       try {
         await ctx.editMessageCaption(
-          `${previousCaption}\n\n<b>Decision:</b> ${decision.toUpperCase()} by ${escapeHtml(ctx.from.first_name || "Telegram admin")}`,
+          `${previousCaption}\n\n<b>ውሳኔ:</b> ${decision === "approved" ? "ጸድቋል" : "ውድቅ ተደርጓል"} · ${escapeHtml(ctx.from.first_name || "አስተዳዳሪ")}`,
           { parse_mode: "HTML" },
         );
       } catch {
@@ -760,7 +772,7 @@ function startTelegramBot() {
       }
     } catch (error) {
       console.error("[Telegram payment review] Decision failed:", error);
-      await ctx.answerCbQuery("Could not update this payment. Try again.", {
+      await ctx.answerCbQuery("የክፍያውን ሁኔታ ማዘመን አልተቻለም። እንደገና ይሞክሩ።", {
         show_alert: true,
       });
     }
@@ -769,20 +781,20 @@ function startTelegramBot() {
   bot.catch(() => console.error("Telegram bot could not process an update."));
   bot.telegram
     .setMyCommands([
-      { command: "start", description: "Open the academy menu" },
-      { command: "help", description: "Get help using the bot" },
-      { command: "register", description: "Register for training" },
-      { command: "chatid", description: "Show this group or channel ID" },
-      { command: "chatids", description: "List discovered chat IDs (admins)" },
-      { command: "myid", description: "Show your Telegram user ID privately" },
-      { command: "courses", description: "Explore available programs" },
-      { command: "account", description: "Open account options" },
-      { command: "payments", description: "Payment guidance" },
-      { command: "webinars", description: "View upcoming webinars" },
-      { command: "announcements", description: "Follow academy updates" },
-      { command: "faq", description: "Frequently asked questions" },
-      { command: "support", description: "Contact academy support" },
-      { command: "about", description: "About the academy" },
+      { command: "start", description: "የአካዳሚውን ምናሌ ይክፈቱ" },
+      { command: "help", description: "የቦቱን አጠቃቀም ይወቁ" },
+      { command: "register", description: "ለስልጠና ይመዝገቡ" },
+      { command: "chatid", description: "የቡድን ወይም ቻናል መለያ ይመልከቱ" },
+      { command: "chatids", description: "የተገኙ መለያዎችን ይመልከቱ (አስተዳዳሪ)" },
+      { command: "myid", description: "የቴሌግራም መለያዎን ይመልከቱ" },
+      { command: "courses", description: "ያሉ የስልጠና ፕሮግራሞችን ይመልከቱ" },
+      { command: "account", description: "የመለያ አማራጮችን ይክፈቱ" },
+      { command: "payments", description: "የክፍያ መመሪያ ያግኙ" },
+      { command: "webinars", description: "መጪ ዌቢናሮችን ይመልከቱ" },
+      { command: "announcements", description: "የአካዳሚውን ዜና ይከታተሉ" },
+      { command: "faq", description: "ተደጋጋሚ ጥያቄዎችን ያንብቡ" },
+      { command: "support", description: "የአካዳሚውን ድጋፍ ያግኙ" },
+      { command: "about", description: "ስለ አካዳሚው ይወቁ" },
     ])
     .catch(() => console.error("Telegram command setup failed."));
 
@@ -790,7 +802,7 @@ function startTelegramBot() {
     .setChatMenuButton({
       menuButton: {
         type: "web_app",
-        text: "Open Academy",
+        text: "አካዳሚውን ይክፈቱ",
         web_app: { url: miniAppUrl("home") },
       },
     })
@@ -798,13 +810,13 @@ function startTelegramBot() {
 
   bot.telegram
     .setMyDescription(
-      "Practical TikTok and digital content training. Explore programs, webinars, and academy support.",
+      "ተግባራዊ የቲክቶክና የዲጂታል ይዘት ስልጠና። ፕሮግራሞችን፣ ዌቢናሮችንና የአካዳሚውን ድጋፍ ያግኙ።",
     )
     .catch(() => console.error("Telegram bot description setup failed."));
 
   bot.telegram
     .setMyShortDescription(
-      "Learn. Create. Grow. Practical creator education from Adonay TikTok Academy.",
+      "ይማሩ። ይፍጠሩ። ያድጉ። ከአዶናይ ቲክቶክ አካዳሚ ተግባራዊ ትምህርት።",
     )
     .catch(() => console.error("Telegram bot short description setup failed."));
 

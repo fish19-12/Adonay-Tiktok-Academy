@@ -38,31 +38,34 @@ test("uses the configured support username and a safe website fallback", () => {
   else process.env.TELEGRAM_SUPPORT_USERNAME = previousUsername;
 });
 
-test("welcome keyboard contains only the launch, FAQ, about, and support actions", () => {
+test("welcome keyboard offers personal and business training in the Mini App", () => {
   const rows = telegramBot.welcomeKeyboard().reply_markup.inline_keyboard;
   const buttons = rows.flat();
-  assert.ok(buttons.some((button) => button.text === "🚀 Launch Academy App"));
-  assert.ok(buttons.some((button) => button.text === "❔ FAQs"));
-  assert.ok(buttons.some((button) => button.text === "✨ About"));
-  assert.ok(buttons.some((button) => button.text === "💬 Contact Support"));
-  assert.equal(buttons.length, 4);
-  assert.ok(
-    !buttons.some((button) =>
-      /Register|Webinar|Payment|Program|Community|Announcements/.test(
-        button.text,
-      ),
-    ),
+  assert.deepEqual(
+    buttons.map((button) => button.text),
+    [
+      "👤 TikTok for Personal (ለግል አጠቃቀም)",
+      "🏢 TikTok for Business (ለንግድ ስራ)",
+    ],
   );
+  assert.equal(
+    buttons[0].web_app.url,
+    "https://www.adonaytiktokacademy.com/app?screen=training",
+  );
+  assert.equal(buttons[1].web_app.url, "https://www.adonaytiktokacademy.com/app");
 });
 
 test("escapes Telegram HTML in the personalized welcome", () => {
   const message = telegramBot.welcomeText("<student>");
-  assert.match(message, /🚀 <b>WELCOME TO ADONAY TIKTOK ACADEMY!<\/b>/);
-  assert.match(message, /Turn your creativity into influence/);
-  assert.match(message, /Learn practical skills/);
-  assert.match(message, /Learn\. Create\. Grow\. Make an Impact\./);
-  assert.match(message, /&lt;student&gt;! 👋/);
-  assert.doesNotMatch(message, /\nWelcome, <student>/);
+  assert.match(
+    message,
+    /🚀 <b>እንኳን ወደ ADONAY TIKTOK ACADEMY በደህና መጡ!<\/b>/,
+  );
+  assert.match(message, /👋 እንኳን ደህና መጡ፣ &lt;student&gt;!/);
+  assert.match(message, /TikTok for Personal/);
+  assert.match(message, /TikTok for Business/);
+  assert.match(message, /Where Creativity Meets Growth!/);
+  assert.doesNotMatch(message, /👋 እንኳን ደህና መጡ፣ <student>/);
 });
 
 test("only approved registrations receive reusable one-person community invites", async () => {
@@ -483,24 +486,23 @@ test("chat ID helper explains how to discover chats when no updates exist", () =
 });
 
 test("FAQ reply explains registration and welcomes learners at every level", () => {
-  assert.match(telegramBot.faqAnswer, /How do I register\?/);
-  assert.match(telegramBot.faqAnswer, /Launch Academy App/);
-  assert.match(telegramBot.faqAnswer, /payment screenshot/);
-  assert.match(telegramBot.faqAnswer, /beginners and active creators/);
+  assert.match(telegramBot.faqAnswer, /እንዴት እመዝገባለሁ/);
+  assert.match(telegramBot.faqAnswer, /አካዳሚውን ይክፈቱ/);
+  assert.match(telegramBot.faqAnswer, /ለጀማሪዎችም ሆነ/);
   assert.match(
     telegramBot.faqAnswer,
-    /Real Estate Agency Training is face-to-face/,
+    /የሪል እስቴት ወኪሎች ስልጠና በአካል/,
   );
 });
 
 test("About reply covers the founder and academy's practical learning approach", () => {
   assert.match(telegramBot.aboutAnswer, /Adonay hailemikael/);
-  assert.match(telegramBot.aboutAnswer, /FOUNDER &amp; ACADEMY LEAD/);
-  assert.match(telegramBot.aboutAnswer, /OUR MISSION/);
-  assert.match(telegramBot.aboutAnswer, /OUR PHILOSOPHY/);
-  assert.match(telegramBot.aboutAnswer, /OUR COMMUNITY/);
-  assert.match(telegramBot.aboutAnswer, /Content/);
-  assert.match(telegramBot.aboutAnswer, /Strategy/);
-  assert.match(telegramBot.aboutAnswer, /Audience/);
-  assert.match(telegramBot.aboutAnswer, /Confidence/);
+  assert.match(telegramBot.aboutAnswer, /መስራችና የአካዳሚው መሪ/);
+  assert.match(telegramBot.aboutAnswer, /ተልዕኮአችን/);
+  assert.match(telegramBot.aboutAnswer, /አቀራረባችን/);
+  assert.match(telegramBot.aboutAnswer, /ማህበረሰባችን/);
+  assert.match(telegramBot.aboutAnswer, /ይዘት/);
+  assert.match(telegramBot.aboutAnswer, /ስትራቴጂ/);
+  assert.match(telegramBot.aboutAnswer, /ታዳሚ/);
+  assert.match(telegramBot.aboutAnswer, /በራስ መተማመን/);
 });
