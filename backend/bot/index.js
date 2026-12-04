@@ -12,7 +12,7 @@ const BOT_DESCRIPTION =
   "🚀 ADONAY TIKTOK ACADEMY\n\n" +
   "ይህ ቦት የግልም ሆነ የንግድ የቲክቶክ አካውንትዎን በስኬት ለማሳደግ ይረዳዎታል።\n\n" +
   "ለግል አጠቃቀም፦ ተከታዮችን ለመጨመር፣ የግል ብራንድዎን ለመገንባት እና በቲክቶክ ተፅዕኖዎን ለማሳደግ።\n\n" +
-  "ለንግድ ስራ፦ ምርቶችዎንና አገልግሎቶዎን ለማስተዋወቅ፣ ብዙ ደንበኞችን ለማፍራት፣ ሽያጭን ለማሳደግ እና ቢዝነስዎን ለማስፋፋት።\n\n" +
+  "ለንግድ ስራ፦ ምርቶችዎንና አገልግሎቶችዎን ለማስተዋወቅ፣ ብዙ ደንበኞችን ለማፍራት፣ ሽያጭን ለማሳደግ እና ቢዝነስዎን ለማስፋፋት።\n\n" +
   "🎓 ውጤታማ ስልጠናዎችንና ጠቃሚ የትምህርት ግብዓቶችን ያግኙ።\n\n" +
   "🎯 ይማሩ። ይድጉ። ይሸጡ። ስኬትዎን ይገንቡ!";
 const FAQ_ANSWER =
@@ -282,7 +282,7 @@ function welcomeKeyboard() {
     [
       Markup.button.webApp(
         "🏢 TikTok for Business (ለንግድ ስራ)",
-        miniAppUrl("home"),
+        miniAppUrl("business"),
       ),
     ],
   ]);
@@ -810,15 +810,26 @@ function startTelegramBot() {
     .setChatMenuButton({
       menuButton: {
         type: "web_app",
-        text: "አካዳሚውን ይክፈቱ",
+        text: "ይግቡ",
         web_app: { url: miniAppUrl("home") },
       },
     })
-    .catch(() => console.error("Telegram Mini App menu setup failed."));
+    .catch((error) =>
+      console.error(
+        "Telegram Mini App menu setup failed:",
+        error?.response?.description || error?.message || "unknown error",
+      ),
+    );
 
   bot.telegram
     .setMyDescription(BOT_DESCRIPTION)
-    .catch(() => console.error("Telegram bot description setup failed."));
+    .then(() => console.info("Telegram bot description synchronized."))
+    .catch((error) =>
+      console.error(
+        "Telegram bot description setup failed:",
+        error?.response?.description || error?.message || "unknown error",
+      ),
+    );
 
   bot.telegram
     .setMyShortDescription(

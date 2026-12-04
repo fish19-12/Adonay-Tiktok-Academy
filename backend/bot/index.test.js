@@ -14,6 +14,10 @@ test("builds direct Mini App links for home and registration", () => {
     telegramBot.miniAppUrl("register"),
     "https://www.adonaytiktokacademy.com/app?screen=register",
   );
+  assert.equal(
+    telegramBot.miniAppUrl("business"),
+    "https://www.adonaytiktokacademy.com/app?screen=business",
+  );
 
   if (previousUrl === undefined) delete process.env.TELEGRAM_MINI_APP_URL;
   else process.env.TELEGRAM_MINI_APP_URL = previousUrl;
@@ -49,7 +53,10 @@ test("welcome keyboard routes Personal externally and Business to the Academy Mi
     ],
   );
   assert.equal(buttons[0].url, "https://adoni444.vercel.app/");
-  assert.equal(buttons[1].web_app.url, "https://www.adonaytiktokacademy.com/app");
+  assert.equal(
+    buttons[1].web_app.url,
+    "https://www.adonaytiktokacademy.com/app?screen=business",
+  );
 });
 
 test("escapes Telegram HTML in the personalized welcome", () => {
@@ -75,6 +82,7 @@ test("sets the pre-start bot description in Amharic without changing the welcome
   assert.match(description, /^🚀 ADONAY TIKTOK ACADEMY/);
   assert.match(description, /ለግል አጠቃቀም/);
   assert.match(description, /ለንግድ ስራ/);
+  assert.match(description, /ምርቶችዎንና አገልግሎቶችዎን/);
   assert.match(description, /🎓 ውጤታማ ስልጠናዎችን/);
   assert.match(description, /🎯 ይማሩ። ይድጉ። ይሸጡ።/);
   assert.ok(description.length <= 512);
