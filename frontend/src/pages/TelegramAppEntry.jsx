@@ -20,7 +20,7 @@ export default function TelegramAppEntry() {
     webApp.setBackgroundColor?.("#090d12");
   }, []);
 
-  if (selectedScreen) {
+  if (selectedScreen !== "select") {
     return <TelegramMiniApp />;
   }
 
@@ -85,7 +85,7 @@ export default function TelegramAppEntry() {
 
           <Link
             className="mini-entry-card mini-entry-card-business"
-            to="/app?screen=business"
+            to="/app"
           >
             <span className="mini-entry-card-icon">
               <Building2 size={23} aria-hidden="true" />

@@ -282,7 +282,7 @@ function welcomeKeyboard() {
     [
       Markup.button.webApp(
         "🏢 TikTok for Business (ለንግድ ስራ)",
-        miniAppUrl("business"),
+        miniAppUrl("home"),
       ),
     ],
   ]);
@@ -811,7 +811,7 @@ function startTelegramBot() {
       menuButton: {
         type: "web_app",
         text: "ይግቡ",
-        web_app: { url: miniAppUrl("home") },
+        web_app: { url: miniAppUrl("select") },
       },
     })
     .catch((error) =>

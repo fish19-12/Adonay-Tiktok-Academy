@@ -15,8 +15,8 @@ test("builds direct Mini App links for home and registration", () => {
     "https://www.adonaytiktokacademy.com/app?screen=register",
   );
   assert.equal(
-    telegramBot.miniAppUrl("business"),
-    "https://www.adonaytiktokacademy.com/app?screen=business",
+    telegramBot.miniAppUrl("select"),
+    "https://www.adonaytiktokacademy.com/app?screen=select",
   );
 
   if (previousUrl === undefined) delete process.env.TELEGRAM_MINI_APP_URL;
@@ -55,7 +55,7 @@ test("welcome keyboard routes Personal externally and Business to the Academy Mi
   assert.equal(buttons[0].url, "https://adoni444.vercel.app/");
   assert.equal(
     buttons[1].web_app.url,
-    "https://www.adonaytiktokacademy.com/app?screen=business",
+    "https://www.adonaytiktokacademy.com/app",
   );
 });
 
