@@ -7,6 +7,13 @@ const Registration = require("../models/Registration");
 
 const WEBSITE_URL = "https://www.adonaytiktokacademy.com";
 const DEFAULT_MINI_APP_URL = "https://www.adonaytiktokacademy.com/app";
+const BOT_DESCRIPTION =
+  "🚀 ADONAY TIKTOK ACADEMY\n\n" +
+  "ይህ ቦት የግልም ሆነ የንግድ የቲክቶክ አካውንትዎን በስኬት ለማሳደግ ይረዳዎታል።\n\n" +
+  "ለግል አጠቃቀም፦ ተከታዮችን ለመጨመር፣ የግል ብራንድዎን ለመገንባት እና በቲክቶክ ተፅዕኖዎን ለማሳደግ።\n\n" +
+  "ለንግድ ስራ፦ ምርቶችዎንና አገልግሎቶዎን ለማስተዋወቅ፣ ብዙ ደንበኞችን ለማፍራት፣ ሽያጭን ለማሳደግ እና ቢዝነስዎን ለማስፋፋት።\n\n" +
+  "🎓 ውጤታማ ስልጠናዎችንና ጠቃሚ የትምህርት ግብዓቶችን ያግኙ።\n\n" +
+  "🎯 ይማሩ። ይድጉ። ይሸጡ። ስኬትዎን ይገንቡ!";
 const FAQ_ANSWER =
   "<b>❔ ተደጋጋሚ ጥያቄዎች</b>\n\n" +
   "<b>🎬 በስልጠናው ምን እማራለሁ?</b>\nየአጭር ቪዲዮ ይዘት አፈጣጠር፣ የቲክቶክ ስትራቴጂ፣ ታዳሚን ማግኘትና የግል ብራንድ ግንባታን ይማራሉ።\n\n" +
@@ -282,14 +289,14 @@ function welcomeKeyboard() {
 
 const welcomeText = (name = "") =>
   `🚀 <b>እንኳን ወደ ADONAY TIKTOK ACADEMY በደህና መጡ!</b>\n\n` +
-  `${name ? `👋 እንኳን ደህና መጡ፣ ${escapeHtml(name)}!\n\n` : "👋 የቲክቶክ የስኬት ጉዞዎን ከእኛ ጋር ይጀምሩ!\n\n"}` +
-  `${name ? "የቲክቶክ የስኬት ጉዞዎን ከእኛ ጋር ይጀምሩ!\n\n" : ""}` +
-  "የትኛውን ዓይነት ስልጠና መማር ይፈልጋሉ? 👇\n\n" +
-  "👤 <b>TikTok for Personal</b> (ለግል አጠቃቀም)\n" +
-  "የግል አካውንትዎን ለማሳደግ፣ ይዘት ለመፍጠር እና ታዋቂነትዎን ለማሳደግ።\n\n" +
-  "🏢 <b>TikTok for Business</b> (ለንግድ ስራ)\n" +
-  "ቢዝነስዎን ለማስተዋወቅ፣ ደንበኞችን ለማፍራት እና ሽያጭዎን ለማሳደግ።\n\n" +
-  "👇 ከታች ካሉት ሁለት አማራጮች አንዱን በመምረጥ ምዝገባዎን ይጀምሩ!\n\n" +
+  `${name ? `👋 እንኳን ደህና መጡ፣ ${escapeHtml(name)}!\n\n` : ""}` +
+  "👋 የቲክቶክ የስኬት ጉዞዎ እዚህ ይጀምራል!\n\n" +
+  "የትኛውን ዘርፍ መማር ይፈልጋሉ? 👇\n\n" +
+  "👤 <b>TikTok for Personal</b>\n" +
+  "የተከታዮች ብዛት ለማሳደግና የግል ብራንድዎን ለመገንባት።\n\n" +
+  "🏢 <b>TikTok for Business</b>\n" +
+  "ቢዝነስዎን ለማስተዋወቅ፣ ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ።\n\n" +
+  "👇 የሚፈልጉትን ይምረጡና ምዝገባዎን ይጀምሩ!\n\n" +
   "🚀 <b>ADONAY TIKTOK ACADEMY</b>\n" +
   "<i>Where Creativity Meets Growth! ✨</i>";
 
@@ -809,9 +816,7 @@ function startTelegramBot() {
     .catch(() => console.error("Telegram Mini App menu setup failed."));
 
   bot.telegram
-    .setMyDescription(
-      "ተግባራዊ የቲክቶክና የዲጂታል ይዘት ስልጠና። ፕሮግራሞችን፣ ዌቢናሮችንና የአካዳሚውን ድጋፍ ያግኙ።",
-    )
+    .setMyDescription(BOT_DESCRIPTION)
     .catch(() => console.error("Telegram bot description setup failed."));
 
   bot.telegram
@@ -846,6 +851,7 @@ module.exports.supportUrl = supportUrl;
 module.exports.telegramInviteUrl = telegramInviteUrl;
 module.exports.welcomeKeyboard = welcomeKeyboard;
 module.exports.welcomeText = welcomeText;
+module.exports.botDescription = BOT_DESCRIPTION;
 module.exports.faqAnswer = FAQ_ANSWER;
 module.exports.aboutAnswer = ABOUT_ANSWER;
 module.exports.canReviewPayments = canReviewPayments;

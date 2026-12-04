@@ -62,10 +62,27 @@ test("escapes Telegram HTML in the personalized welcome", () => {
     /🚀 <b>እንኳን ወደ ADONAY TIKTOK ACADEMY በደህና መጡ!<\/b>/,
   );
   assert.match(message, /👋 እንኳን ደህና መጡ፣ &lt;student&gt;!/);
+  assert.match(message, /የቲክቶክ የስኬት ጉዞዎ እዚህ ይጀምራል/);
+  assert.match(message, /የትኛውን ዘርፍ መማር ይፈልጋሉ/);
   assert.match(message, /TikTok for Personal/);
   assert.match(message, /TikTok for Business/);
+  assert.match(message, /የተከታዮች ብዛት ለማሳደግና/);
+  assert.match(message, /ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ/);
   assert.match(message, /Where Creativity Meets Growth!/);
   assert.doesNotMatch(message, /👋 እንኳን ደህና መጡ፣ <student>/);
+});
+
+test("sets the pre-start bot description in Amharic without changing the welcome", () => {
+  const description = telegramBot.botDescription;
+
+  assert.match(description, /^🚀 ADONAY TIKTOK ACADEMY/);
+  assert.match(description, /ለግል አጠቃቀም/);
+  assert.match(description, /ለንግድ ስራ/);
+  assert.match(description, /🎓 ውጤታማ ስልጠናዎችን/);
+  assert.match(description, /🎯 ይማሩ። ይድጉ። ይሸጡ።/);
+  assert.ok(description.length <= 512);
+  assert.match(telegramBot.welcomeText(), /TikTok for Personal/);
+  assert.match(telegramBot.welcomeText(), /TikTok for Business/);
 });
 
 test("only approved registrations receive reusable one-person community invites", async () => {
