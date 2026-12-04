@@ -55,7 +55,7 @@ test("welcome keyboard routes Personal externally and Business to the Academy Mi
   assert.equal(buttons[0].url, "https://adoni444.vercel.app/");
   assert.equal(
     buttons[1].web_app.url,
-    "https://www.adonaytiktokacademy.com/app",
+    "https://www.adonaytiktokacademy.com/",
   );
 });
 

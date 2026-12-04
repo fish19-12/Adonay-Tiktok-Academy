@@ -282,7 +282,7 @@ function welcomeKeyboard() {
     [
       Markup.button.webApp(
         "🏢 TikTok for Business (ለንግድ ስራ)",
-        miniAppUrl("home"),
+        websiteUrl("home"),
       ),
     ],
   ]);

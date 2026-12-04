@@ -57,7 +57,7 @@ export default function TelegramAppEntry() {
         <section className="mini-entry-options" aria-label="የስልጠና አማራጮች">
           <Link
             className="mini-entry-card mini-entry-card-business"
-            to="/app"
+            to="/"
           >
             <span className="mini-entry-card-icon">
               <Building2 size={23} aria-hidden="true" />
