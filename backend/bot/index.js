@@ -274,15 +274,15 @@ async function notifyPaymentReview(registration, receiptBuffer, mimeType) {
 function welcomeKeyboard() {
   return Markup.inlineKeyboard([
     [
-      Markup.button.url(
-        "👤 TikTok for Personal (ለግል አጠቃቀም)",
-        PERSONAL_TRAINING_URL,
-      ),
-    ],
-    [
       Markup.button.webApp(
         "🏢 TikTok for Business (ለንግድ ስራ)",
         websiteUrl("home"),
+      ),
+    ],
+    [
+      Markup.button.url(
+        "👤 TikTok for Personal (ለግል አጠቃቀም)",
+        PERSONAL_TRAINING_URL,
       ),
     ],
   ]);
@@ -293,11 +293,11 @@ const welcomeText = (name = "") =>
   `${name ? `👋 እንኳን ደህና መጡ፣ ${escapeHtml(name)}!\n\n` : ""}` +
   "👋 የቲክቶክ የስኬት ጉዞዎ እዚህ ይጀምራል!\n\n" +
   "የትኛውን ዘርፍ መማር ይፈልጋሉ? 👇\n\n" +
-  "👤 <b>TikTok for Personal</b>\n" +
-  "የተከታዮች ብዛት ለማሳደግና የግል ብራንድዎን ለመገንባት።\n\n" +
   "🏢 <b>TikTok for Business</b>\n" +
   "ቢዝነስዎን ለማስተዋወቅ፣ ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ።\n\n" +
-  "👇 የሚፈልጉትን ይምረጡና ምዝገባዎን ይጀምሩ!\n\n" +
+  "👤 <b>TikTok for Personal</b>\n" +
+  "ተከታዮችዎን ለማሳደግና የግል ብራንድዎን ለመገንባት።\n\n" +
+  "👇 የሚፈልጉትን ይምረጡና የስኬት ጉዞዎን ይጀምሩ!\n\n" +
   "🚀 <b>ADONAY TIKTOK ACADEMY</b>\n" +
   "<i>Where Creativity Meets Growth! ✨</i>";
 

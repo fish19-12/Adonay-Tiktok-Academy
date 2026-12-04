@@ -48,15 +48,15 @@ test("welcome keyboard routes Personal externally and Business to the Academy Mi
   assert.deepEqual(
     buttons.map((button) => button.text),
     [
-      "👤 TikTok for Personal (ለግል አጠቃቀም)",
       "🏢 TikTok for Business (ለንግድ ስራ)",
+      "👤 TikTok for Personal (ለግል አጠቃቀም)",
     ],
   );
-  assert.equal(buttons[0].url, "https://adoni444.vercel.app/");
   assert.equal(
-    buttons[1].web_app.url,
+    buttons[0].web_app.url,
     "https://www.adonaytiktokacademy.com/",
   );
+  assert.equal(buttons[1].url, "https://adoni444.vercel.app/");
 });
 
 test("escapes Telegram HTML in the personalized welcome", () => {
@@ -68,9 +68,13 @@ test("escapes Telegram HTML in the personalized welcome", () => {
   assert.match(message, /👋 እንኳን ደህና መጡ፣ &lt;student&gt;!/);
   assert.match(message, /የቲክቶክ የስኬት ጉዞዎ እዚህ ይጀምራል/);
   assert.match(message, /የትኛውን ዘርፍ መማር ይፈልጋሉ/);
-  assert.match(message, /TikTok for Personal/);
   assert.match(message, /TikTok for Business/);
-  assert.match(message, /የተከታዮች ብዛት ለማሳደግና/);
+  assert.match(message, /TikTok for Personal/);
+  assert.ok(
+    message.indexOf("TikTok for Business") <
+      message.indexOf("TikTok for Personal"),
+  );
+  assert.match(message, /ተከታዮችዎን ለማሳደግና/);
   assert.match(message, /ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ/);
   assert.match(message, /Where Creativity Meets Growth!/);
   assert.doesNotMatch(message, /👋 እንኳን ደህና መጡ፣ <student>/);
