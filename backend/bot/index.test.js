@@ -38,7 +38,7 @@ test("uses the configured support username and a safe website fallback", () => {
   else process.env.TELEGRAM_SUPPORT_USERNAME = previousUsername;
 });
 
-test("welcome keyboard offers personal and business training in the Mini App", () => {
+test("welcome keyboard routes Personal externally and Business to the Academy Mini App", () => {
   const rows = telegramBot.welcomeKeyboard().reply_markup.inline_keyboard;
   const buttons = rows.flat();
   assert.deepEqual(
@@ -48,10 +48,7 @@ test("welcome keyboard offers personal and business training in the Mini App", (
       "🏢 TikTok for Business (ለንግድ ስራ)",
     ],
   );
-  assert.equal(
-    buttons[0].web_app.url,
-    "https://www.adonaytiktokacademy.com/app?screen=training",
-  );
+  assert.equal(buttons[0].url, "https://adoni444.vercel.app/");
   assert.equal(buttons[1].web_app.url, "https://www.adonaytiktokacademy.com/app");
 });
 

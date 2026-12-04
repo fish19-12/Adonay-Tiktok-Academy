@@ -7,6 +7,7 @@ const Registration = require("../models/Registration");
 
 const WEBSITE_URL = "https://www.adonaytiktokacademy.com";
 const DEFAULT_MINI_APP_URL = "https://www.adonaytiktokacademy.com/app";
+const PERSONAL_TRAINING_URL = "https://adoni444.vercel.app/";
 const BOT_DESCRIPTION =
   "🚀 ADONAY TIKTOK ACADEMY\n\n" +
   "ይህ ቦት የግልም ሆነ የንግድ የቲክቶክ አካውንትዎን በስኬት ለማሳደግ ይረዳዎታል።\n\n" +
@@ -273,9 +274,9 @@ async function notifyPaymentReview(registration, receiptBuffer, mimeType) {
 function welcomeKeyboard() {
   return Markup.inlineKeyboard([
     [
-      Markup.button.webApp(
+      Markup.button.url(
         "👤 TikTok for Personal (ለግል አጠቃቀም)",
-        miniAppUrl("training"),
+        PERSONAL_TRAINING_URL,
       ),
     ],
     [
