@@ -14,11 +14,12 @@ export default function TelegramAppEntry() {
   useEffect(() => {
     const webApp = window.Telegram?.WebApp;
     if (!webApp) return;
+    const selectionOpen = selectedScreen === "select";
     webApp.ready();
     webApp.expand();
-    webApp.setHeaderColor?.("#0c1117");
-    webApp.setBackgroundColor?.("#090d12");
-  }, []);
+    webApp.setHeaderColor?.(selectionOpen ? "#f8fafc" : "#0c1117");
+    webApp.setBackgroundColor?.(selectionOpen ? "#f8fafc" : "#090d12");
+  }, [selectedScreen]);
 
   if (selectedScreen !== "select") {
     return <TelegramMiniApp />;
@@ -34,25 +35,44 @@ export default function TelegramAppEntry() {
             <small>TIKTOK ACADEMY</small>
           </span>
         </div>
-        <span className="mini-entry-brand-note">LEARN · CREATE · GROW</span>
+        <span className="mini-entry-brand-note">ይማሩ · ይፍጠሩ · ያድጉ</span>
       </header>
 
       <main className="mini-entry-main">
         <section className="mini-entry-intro" aria-labelledby="mini-entry-title">
           <span className="mini-entry-eyebrow">
             <Sparkles size={15} aria-hidden="true" />
-            የመማሪያ መንገድዎን ይምረጡ
+            የስኬት ጉዞዎን ከዚህ ይጀምሩ
           </span>
           <h1 id="mini-entry-title">
-            የቲክቶክ የስኬት ጉዞዎን
-            <span> ከዚህ ይጀምሩ</span>
+            በቲክቶክ የሚፈልጉትን
+            <span> ዕድገት ዛሬ ይጀምሩ!</span>
           </h1>
           <p>
-            ለግል እድገት ወይም ለንግድ ስራዎ የሚስማማውን ስልጠና ይምረጡ።
+            ለንግድዎ ተጨማሪ ደንበኛና ሽያጭ ለማምጣት ወይም የግል ብራንድዎን
+            ለማጠናከር የሚስማማውን ተግባራዊ ስልጠና ይምረጡ።
           </p>
         </section>
 
         <section className="mini-entry-options" aria-label="የስልጠና አማራጮች">
+          <Link
+            className="mini-entry-card mini-entry-card-business"
+            to="/app"
+          >
+            <span className="mini-entry-card-icon">
+              <Building2 size={23} aria-hidden="true" />
+            </span>
+            <span className="mini-entry-card-kicker">የንግድ ስልጠና</span>
+            <strong>TikTok ለንግድ ስራ</strong>
+            <span className="mini-entry-card-description">
+              ምርትዎን ያስተዋውቁ፣ ብዙ ደንበኞችን ያግኙ፣ ሽያጭዎን ያሳድጉ።
+            </span>
+            <span className="mini-entry-card-action">
+              ወደ ንግድ ስልጠና ይግቡ
+              <ArrowRight size={17} aria-hidden="true" />
+            </span>
+          </Link>
+
           <a
             className="mini-entry-card mini-entry-card-personal"
             href={PERSONAL_TRAINING_URL}
@@ -69,42 +89,20 @@ export default function TelegramAppEntry() {
             <span className="mini-entry-card-icon">
               <UserRound size={23} aria-hidden="true" />
             </span>
-            <span className="mini-entry-card-kicker">PERSONAL GROWTH</span>
-            <strong>TikTok for Personal</strong>
-            <span className="mini-entry-card-amharic">
-              ለግል አጠቃቀም
-            </span>
+            <span className="mini-entry-card-kicker">የግል ስልጠና</span>
+            <strong>TikTok ለግል እድገት</strong>
             <span className="mini-entry-card-description">
-              ተከታዮችዎን ያሳድጉ፣ የግል ብራንድዎን ይገንቡ።
+              ተከታዮችዎን ያሳድጉ፣ የግል ብራንድዎን ይገንቡ፣ ይዘትዎን በእምነት ይፍጠሩ።
             </span>
             <span className="mini-entry-card-action">
               የግል ስልጠና ይጀምሩ
               <ArrowRight size={17} aria-hidden="true" />
             </span>
           </a>
-
-          <Link
-            className="mini-entry-card mini-entry-card-business"
-            to="/app"
-          >
-            <span className="mini-entry-card-icon">
-              <Building2 size={23} aria-hidden="true" />
-            </span>
-            <span className="mini-entry-card-kicker">BUSINESS GROWTH</span>
-            <strong>TikTok for Business</strong>
-            <span className="mini-entry-card-amharic">ለንግድ ስራ</span>
-            <span className="mini-entry-card-description">
-              ቢዝነስዎን ያስተዋውቁ፣ ደንበኞችንና ሽያጭን ያሳድጉ።
-            </span>
-            <span className="mini-entry-card-action">
-              የንግድ ስልጠና ይጀምሩ
-              <ArrowRight size={17} aria-hidden="true" />
-            </span>
-          </Link>
         </section>
 
         <p className="mini-entry-footer">
-          ይማሩ። ይድጉ። የሚፈልጉትን ስኬት ይገንቡ።
+          ይማሩ። ይፍጠሩ። ያድጉ። ስኬትዎን ይገንቡ!
         </p>
       </main>
     </div>
