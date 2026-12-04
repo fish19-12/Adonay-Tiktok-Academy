@@ -74,9 +74,8 @@ test("escapes Telegram HTML in the personalized welcome", () => {
     message.indexOf("TikTok for Business") <
       message.indexOf("TikTok for Personal"),
   );
-  assert.match(message, /ተከታዮችዎን ለማሳደግና/);
+  assert.match(message, /የተከታዮች ብዛት ለማሳደግና/);
   assert.match(message, /ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ/);
-  assert.match(message, /Where Creativity Meets Growth!/);
   assert.doesNotMatch(message, /👋 እንኳን ደህና መጡ፣ <student>/);
 });
 

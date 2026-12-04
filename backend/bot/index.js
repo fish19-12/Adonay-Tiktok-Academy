@@ -295,10 +295,9 @@ const welcomeText = (name = "") =>
   "🏢 <b>TikTok for Business</b>\n" +
   "ቢዝነስዎን ለማስተዋወቅ፣ ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ።\n\n" +
   "👤 <b>TikTok for Personal</b>\n" +
-  "ተከታዮችዎን ለማሳደግና የግል ብራንድዎን ለመገንባት።\n\n" +
-  "👇 የሚፈልጉትን ይምረጡና የስኬት ጉዞዎን ይጀምሩ!\n\n" +
-  "🚀 <b>ADONAY TIKTOK ACADEMY</b>\n" +
-  "<i>Where Creativity Meets Growth! ✨</i>";
+  "የተከታዮች ብዛት ለማሳደግና የግል ብራንድዎን ለመገንባት።\n\n" +
+  "👇 የሚፈልጉትን ይምረጡና ምዝገባዎን ይጀምሩ!\n\n" +
+  "🚀 <b>ADONAY TIKTOK ACADEMY</b>";
 
 async function createApprovedCommunityInvites(
   registration,
