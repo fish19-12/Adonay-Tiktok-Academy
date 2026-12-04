@@ -83,12 +83,13 @@ test("escapes Telegram HTML in the personalized welcome", () => {
 test("sets the pre-start bot description in Amharic without changing the welcome", () => {
   const description = telegramBot.botDescription;
 
-  assert.match(description, /^🚀 ADONAY TIKTOK ACADEMY/);
-  assert.match(description, /ለግል አጠቃቀም/);
-  assert.match(description, /ለንግድ ስራ/);
-  assert.match(description, /ምርቶችዎንና አገልግሎቶችዎን/);
-  assert.match(description, /🎓 ውጤታማ ስልጠናዎችን/);
-  assert.match(description, /🎯 ይማሩ። ይድጉ። ይሸጡ።/);
+  assert.match(description, /^🚀 እንኳን ወደ Adonay TikTok Academy በደህና መጡ!/);
+  assert.match(description, /TikTokን ለመዝናኛ ብቻ ሳይሆን ለገቢ ምንጭነት/);
+  assert.match(description, /ተፅዕኖ ፈጣሪ ለመሆን/);
+  assert.match(description, /የቢዝነስዎን ሽያጭ ለማሳደግ/);
+  assert.match(description, /የስኬት ጉዞዎ ከአንድ እርምጃ ይጀምራል/);
+  assert.match(description, /START የሚለውን በመጫን/);
+  assert.doesNotMatch(description, /\*\*/);
   assert.ok(description.length <= 512);
   assert.match(telegramBot.welcomeText(), /TikTok for Personal/);
   assert.match(telegramBot.welcomeText(), /TikTok for Business/);
