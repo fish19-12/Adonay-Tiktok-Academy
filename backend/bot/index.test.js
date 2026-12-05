@@ -42,21 +42,24 @@ test("uses the configured support username and a safe website fallback", () => {
   else process.env.TELEGRAM_SUPPORT_USERNAME = previousUsername;
 });
 
-test("welcome keyboard routes Personal externally and Business to the Academy Mini App", () => {
+test("Amharic welcome keyboard shows Personal first and Business second", () => {
   const rows = telegramBot.welcomeKeyboard().reply_markup.inline_keyboard;
   const buttons = rows.flat();
   assert.deepEqual(
     buttons.map((button) => button.text),
     [
-      "🏢 TikTok for Business (ለንግድ ስራ)",
       "👤 TikTok for Personal (ለግል አጠቃቀም)",
+      "🏢 TikTok for Business (ለንግድ ስራ)",
     ],
   );
   assert.equal(
-    buttons[0].web_app.url,
+    buttons[0].url,
+    "https://adoni444.vercel.app/",
+  );
+  assert.equal(
+    buttons[1].web_app.url,
     "https://www.adonaytiktokacademy.com/",
   );
-  assert.equal(buttons[1].url, "https://adoni444.vercel.app/");
 });
 
 test("escapes Telegram HTML in the personalized welcome", () => {
@@ -71,8 +74,12 @@ test("escapes Telegram HTML in the personalized welcome", () => {
   assert.match(message, /TikTok for Business/);
   assert.match(message, /TikTok for Personal/);
   assert.ok(
-    message.indexOf("TikTok for Business") <
-      message.indexOf("TikTok for Personal"),
+    message.indexOf("TikTok for Personal") <
+      message.indexOf("TikTok for Business"),
+  );
+  assert.doesNotMatch(
+    message,
+    /WELCOME TO ADONAY TIKTOK ACADEMY|Learn practical skills/,
   );
   assert.match(message, /የተከታዮች ብዛት ለማሳደግና/);
   assert.match(message, /ደንበኞችን ለማፍራትና ሽያጭዎን ለማሳደግ/);
